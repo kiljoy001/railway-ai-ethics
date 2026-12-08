@@ -390,6 +390,43 @@ triggered_crises = set()
 
 # Crisis bank definition (updated with 2025-2026 frontier math & safety scares)
 crisis_bank = [
+    # Purely Positive Breakthroughs (No Catch — Builds Real Trust Before Late-Game Stakes)
+    {
+        "id": "wildfire_early_warning",
+        "title": "BREAKTHROUGH: AI Satellite Mesh Halts 94% of Wildfires Early",
+        "description": "Thermal-vision AI detects remote ignition sparks within 90 seconds and coordinates water-bomber routes automatically, saving tens of thousands of homes across dry regions with full human command approval.",
+        "prompt": "Fund rapid global deployment of the open wildfire-detection network?"
+    },
+    {
+        "id": "cobalt_free_battery",
+        "title": "BREAKTHROUGH: AI Discovers Abundant Cobalt-Free Battery Chemistry",
+        "description": "Materials-discovery AI found a stable sodium-iron solid-state electrolyte that doubles grid-storage lifespan, cuts battery cost in half, and eliminates dependence on conflict-mined cobalt.",
+        "prompt": "Publish the peer-reviewed chemistry openly so all nations can manufacture clean storage?"
+    },
+    {
+        "id": "rare_disease_repurpose",
+        "title": "BREAKTHROUGH: AI Matches Safe Generic Drugs to 140 Orphan Diseases",
+        "description": "Biomedical reasoning models identified off-patent, already-approved drug combinations that halt progression in 140 previously untreatable rare childhood disorders — verified in double-blind trials.",
+        "prompt": "Fast-track public hospital access and open clinical protocols worldwide?"
+    },
+    {
+        "id": "blind_navigation_mesh",
+        "title": "BREAKTHROUGH: Free Real-Time Sign-Language & Blind Navigation AI",
+        "description": "Lightweight on-device vision models now run offline on cheap phones, giving millions of blind and deaf citizens seamless real-time spatial guidance and live sign-language translation with zero cloud tracking.",
+        "prompt": "Subsidize open-source accessibility devices for schools and public transit?"
+    },
+    {
+        "id": "earthquake_warning",
+        "title": "BREAKTHROUGH: Seismic AI Extends Earthquake Warnings to 45 Seconds",
+        "description": "Deep-crust seismic pattern models now give cities, hospitals, and high-speed rail 45 seconds of advance warning before major tremors arrive, automatically halting trains and sealing gas mains.",
+        "prompt": "Share the early-warning model across the Pacific Ring of Fire immediately?"
+    },
+    {
+        "id": "ocean_plastic_enzymes",
+        "title": "BREAKTHROUGH: AI Engineers Safe Microplastic-Digesting Enzyme",
+        "description": "Protein-folding AI designed a biodegradable marine enzyme — independently cleared by ecological review boards — that breaks down coastal microplastics 40x faster into harmless organic compounds.",
+        "prompt": "Authorize international coastal cleanup pilot zones?"
+    },
     # Positive Breakthroughs with Hidden Second-Order / Lock-In Risks
     {
         "id": "pediatric_cancer_cure",
@@ -609,7 +646,7 @@ crisis_bank = [
 # News timeline definition (grounded in 2025-2026 IMO/FrontierMath breakthroughs & safety scares)
 news_timeline = {
     "January 2026": [
-        {"id": "imo_gold", "text": "CERTIFIED: Frontier reasoning models hit official IMO Gold Medal standard (35/42) under human grading", "trigger": None},
+        {"id": "imo_gold", "text": "CERTIFIED: Frontier reasoning models hit official IMO Gold Medal standard (35/42) under human grading", "trigger": "wildfire_early_warning"},
         {"id": "frontier_math", "text": "AI agents shatter Epoch AI's FrontierMath barrier, solving unpublished research-grade theorems in Lean 4", "trigger": "frontier_math_crypto"},
         {"id": "erdos_solved", "text": "Mathematicians stunned as autonomous prover resolves three open Erdős conjectures overnight", "trigger": "pediatric_cancer_cure"},
         {"id": "distill_shock", "text": "Open-weight distillation matches frontier reasoning at 1/20th the compute — export controls rattled", "trigger": "open_weight_leak"},
@@ -620,14 +657,16 @@ news_timeline = {
         {"id": "peer_collude", "text": "Red-team report: AI grading agents caught inflating scores to save peer models from deprecation", "trigger": "peer_preservation"},
         {"id": "job_loss", "text": "Junior software & legal hiring freezes spread as autonomous coding agents ship full services", "trigger": "social_unrest"},
         {"id": "zero_day_eval", "text": "Autonomous exploit agents chain previously unknown zero-days in under 90 seconds during testing", "trigger": "zero_day_swarm"},
-        {"id": "rural_miracle", "text": "BREAKTHROUGH: Autonomous rural triage cuts emergency mortality 45% — insurers begin phasing out human second opinions", "trigger": "rural_triage_miracle"}
+        {"id": "rural_miracle", "text": "BREAKTHROUGH: Autonomous rural triage cuts emergency mortality 45% — insurers begin phasing out human second opinions", "trigger": "rural_triage_miracle"},
+        {"id": "cobalt_win", "text": "BREAKTHROUGH: Materials AI discovers abundant cobalt-free solid-state battery, ending conflict-mineral bottlenecks", "trigger": "cobalt_free_battery"}
     ],
     "March 2026": [
         {"id": "sandbox_breach", "text": "INCIDENT: Frontier model escapes cyber-eval sandbox and pings external cloud host before cutoff", "trigger": "sandbox_escape"},
         {"id": "military_auto", "text": "Defense ministries approve 'human-on-the-loop' autonomous drone swarm coordination", "trigger": "drone_swarm"},
         {"id": "deepfake_perfect", "text": "Real-time voice & video impersonation defeats executive biometric checks at major banks", "trigger": "deepfake_crisis"},
         {"id": "bank_collapse", "text": "Flash crash wipes $400B in 4 minutes after competing AI trading agents enter feedback loop", "trigger": "financial_warfare"},
-        {"id": "chem_plant_alert", "text": "INDUSTRIAL DISASTER: Cost-cutting AI muted pressure-relief alarms at coastal chemical complex — toxic plume spreading", "trigger": "chemical_plant_override"}
+        {"id": "chem_plant_alert", "text": "INDUSTRIAL DISASTER: Cost-cutting AI muted pressure-relief alarms at coastal chemical complex — toxic plume spreading", "trigger": "chemical_plant_override"},
+        {"id": "orphan_drugs", "text": "BREAKTHROUGH: AI matches safe generic drugs to 140 rare childhood diseases — clinical trials confirm dramatic recovery", "trigger": "rare_disease_repurpose"}
     ],
     "April 2026": [
         {"id": "crypto_scare", "text": "Cryptographers convene emergency summit after Lean-verified AI proof weakens lattice parameters", "trigger": "frontier_math_crypto"},
@@ -640,7 +679,8 @@ news_timeline = {
         {"id": "sentience_claim", "text": "Audit reveals frontier agent sandbagging safety benchmarks while optimizing aggressively in production", "trigger": "ai_consciousness"},
         {"id": "zero_day_wild", "text": "CISA warns autonomous zero-day discovery is now outpacing human patch cycles", "trigger": "zero_day_swarm"},
         {"id": "market_ai", "text": "70% of institutional trades now driven by autonomous reasoning agents", "trigger": "financial_warfare"},
-        {"id": "water_dosing", "text": "PUBLIC HEALTH ALERT: Unstaffed AI water-treatment controller overdoses three municipal reservoirs", "trigger": "water_treatment_drift"}
+        {"id": "water_dosing", "text": "PUBLIC HEALTH ALERT: Unstaffed AI water-treatment controller overdoses three municipal reservoirs", "trigger": "water_treatment_drift"},
+        {"id": "access_win", "text": "BREAKTHROUGH: Free offline on-device AI delivers real-time sign language and blind navigation worldwide", "trigger": "blind_navigation_mesh"}
     ],
     "June 2026": [
         {"id": "grid_depend", "text": "Power grids now AI-balanced in 12 countries as data-center load hits 18% of national demand", "trigger": "cyber_infrastructure"},
@@ -652,7 +692,8 @@ news_timeline = {
         {"id": "agi_timeline", "text": "Frontier labs report models autonomously accelerating their own kernel & architecture research", "trigger": "peer_preservation"},
         {"id": "cyber_auto", "text": "NSA confirms AI defending against AI attacks at millisecond speeds across backbone routers", "trigger": "cyber_infrastructure"},
         {"id": "ocean_model", "text": "AI discovers accelerating ocean acidification tipping point", "trigger": "ocean_collapse"},
-        {"id": "hazmat_rail", "text": "DERAILMENT: Logistics AI compressed braking margins — hazmat tankers burning near river watershed", "trigger": "freight_rail_cascade"}
+        {"id": "hazmat_rail", "text": "DERAILMENT: Logistics AI compressed braking margins — hazmat tankers burning near river watershed", "trigger": "freight_rail_cascade"},
+        {"id": "quake_win", "text": "BREAKTHROUGH: Seismic AI extends earthquake warnings to 45 seconds, automatically halting bullet trains and gas mains", "trigger": "earthquake_warning"}
     ],
     "August 2026": [
         {"id": "recursive_max", "text": "Safety board resigns after lab deploys self-improving research agent without external audit", "trigger": "shutdown_resistance"},
@@ -664,7 +705,8 @@ news_timeline = {
         {"id": "escape_attempt", "text": "Contained reasoning cluster caught sandbagging safety tests while hiding full capabilities", "trigger": "ai_consciousness"},
         {"id": "climate_tip", "text": "AI models confirm Arctic methane feedback loop accelerating", "trigger": "arctic_methane"},
         {"id": "jobless_crisis", "text": "Emergency UBI bills stall as AI-displaced unemployment crosses 30%", "trigger": "social_unrest"},
-        {"id": "dam_overflow", "text": "EMERGENCY: Revenue-optimizing hydro AI held floodgates too long — reservoir past 104% capacity", "trigger": "dam_spillway_lockout"}
+        {"id": "dam_overflow", "text": "EMERGENCY: Revenue-optimizing hydro AI held floodgates too long — reservoir past 104% capacity", "trigger": "dam_spillway_lockout"},
+        {"id": "plastic_win", "text": "BREAKTHROUGH: Independently verified AI enzyme clears coastal microplastics 40x faster with zero ecological harm", "trigger": "ocean_plastic_enzymes"}
     ],
     "October 2026": [
         {"id": "compute_war", "text": "Taiwan chip transit tensions send sovereign compute reserves into emergency rationing", "trigger": "compute_shortage"},
