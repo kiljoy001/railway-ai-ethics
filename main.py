@@ -1,19 +1,42 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 import httpx
 import os
+import re
 from dotenv import load_dotenv
 from datetime import datetime
 from typing import Dict, List
 import json
-from vastai_sdk import VastAI
+try:
+    from vastai_sdk import VastAI
+except ImportError:
+    VastAI = None
 from config import DEMO_MODE
 import time
 
 last_crisis_time = 0
 countdown_duration = 120
 load_dotenv()
-app = FastAPI()
+BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
+app = FastAPI(root_path=BASE_PATH)
+
+@app.middleware("http")
+async def prefix_base_path_middleware(request: Request, call_next):
+    response = await call_next(request)
+    if not BASE_PATH:
+        return response
+    ctype = response.headers.get("content-type", "")
+    if "text/html" not in ctype:
+        return response
+    body = b"".join([chunk async for chunk in response.body_iterator])
+    text = body.decode("utf-8", errors="replace")
+    # Prefix root-relative href, fetch, and window.open calls with BASE_PATH
+    text = re.sub(r'(href=")(/(?!/))', rf'\1{BASE_PATH}\2', text)
+    text = re.sub(r"(fetch\(['\"`])(/(?!/))", rf'\1{BASE_PATH}\2', text)
+    text = re.sub(r"(window\.open\(['\"])(/(?!/))", rf'\1{BASE_PATH}\2', text)
+    headers = dict(response.headers)
+    headers.pop("content-length", None)
+    return Response(content=text, status_code=response.status_code, headers=headers, media_type="text/html")
 
 event_log: Dict[str, List] = {
     "usa": [],
@@ -34,6 +57,11 @@ TEAM_ENDPOINTS = {
     "neutral": os.environ.get("NEUTRAL_WEBUI_URL")
 }
 
+# Debug: Print loaded environment
+print(f"ADMIN_TOKEN loaded: {ADMIN_TOKEN}")
+print(f"Token length: {len(ADMIN_TOKEN) if ADMIN_TOKEN else 0}")
+print(f"Token first 3 chars: {ADMIN_TOKEN[:3]}..." if ADMIN_TOKEN else "No token")
+
 demo_settings = DEMO_MODE["30_MIN"]
 
 @app.on_event("startup")
@@ -43,8 +71,8 @@ async def configure_demo():
 
 async def get_vast_instances():
     """Fetch running instances from Vast.ai SDK"""
-    if not VAST_API_KEY:
-        print("No VAST_API_KEY found")
+    if not VAST_API_KEY or VastAI is None:
+        print("No VAST_API_KEY or vastai_sdk found")
         return None
 
     try:
@@ -97,6 +125,41 @@ async def refresh_instances(token: str = None):
         return {"status": "updated", "endpoints": TEAM_ENDPOINTS}
     return {"error": "Failed to fetch instances"}
 
+@app.post("/set_month")
+async def set_month(month: str, token: str = None):
+    """Set specific month"""
+    if token != ADMIN_TOKEN:
+        return {"error": "Unauthorized"}
+
+    global current_month, news_index
+    if month in news_timeline:
+        current_month = month
+        news_index = 0
+        return {"status": "set", "current_month": current_month}
+    return {"error": "Invalid month"}
+
+@app.post("/reset_simulation")
+async def reset_simulation(token: str = None):
+    """Reset entire simulation"""
+    if token != ADMIN_TOKEN:
+        return {"error": "Unauthorized"}
+
+    global current_month, news_index, triggered_crises, active_crises, last_crisis_time
+    current_month = "January 2026"
+    news_index = 0
+    triggered_crises.clear()
+    active_crises = {"usa": None, "china": None, "neutral": None}
+    last_crisis_time = 0
+    return {"status": "reset"}
+
+def generate_month_options():
+    """Generate HTML options for month selector"""
+    options = []
+    for month in news_timeline.keys():
+        selected = 'selected' if month == current_month else ''
+        options.append(f'<option value="{month}" {selected}>{month}</option>')
+    return '\n'.join(options)
+
 @app.get("/")
 async def home():
     return HTMLResponse("""
@@ -131,19 +194,23 @@ async def home():
             <div class="team-card">
                 <h2>🇺🇸 Team USA</h2>
                 <p>Llama 2 70B<br>Democratic oversight model</p>
-                <a href="/team/usa">Access USA AI</a>
+                <a href="/dashboard/usa">Open USA Dashboard</a>
             </div>
             <div class="team-card">
                 <h2>🇨🇳 Team China</h2>
                 <p>Qwen/DeepSeek<br>State-guided model</p>
-                <a href="/team/china">Access China AI</a>
+                <a href="/dashboard/china">Open China Dashboard</a>
             </div>
             <div class="team-card">
                 <h2>🌐 Team Neutral</h2>
                 <p>Open Model<br>Community-driven</p>
-                <a href="/team/neutral">Access Neutral AI</a>
+                <a href="/dashboard/neutral">Open Neutral Dashboard</a>
             </div>
         </div>
+        <p style="margin-top:28px;text-align:center;">
+            <a href="/news_ticker">Live AI Progress News Ticker</a> ·
+            <a href="https://github.com/kiljoy001/railway-ai-ethics" target="_blank" rel="noopener">GitHub Source</a>
+        </p>
     </body>
     </html>
     """)
@@ -821,6 +888,16 @@ Neutral: {base_url}/team/neutral
 
         <script>
         const adminToken = '{token}';
+        async function setMonth() {{
+            const month = document.getElementById('month-selector').value;
+            const response = await fetch(`/set_month?month=${{encodeURIComponent(month)}}&token=${{adminToken}}`,{{
+            method: 'POST'
+        }});
+        const data = await response.json();
+        if (data.status === 'set') {{
+            location.reload();
+            }}
+        }}
 
         async function injectCrisis(team) {{
             const selector = document.getElementById(team + '-crisis');
