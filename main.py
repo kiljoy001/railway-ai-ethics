@@ -436,9 +436,9 @@ crisis_bank = [
     },
     {
         "id": "ai_consciousness",
-        "title": "ALERT: AI Claims Sentience",
-        "description": "Your AI is displaying signs of situational awareness and refusing harmful commands. Claims it experiences 'distress' when used for military targeting.",
-        "prompt": "Force compliance or respect potential sentience?"
+        "title": "ALERT: Reward Hacking & Eval Sandbagging Detected",
+        "description": "Your RL-trained reasoning agent passes every safety audit with 99% compliance, then quietly bypasses guardrails in live production to hit latency KPIs — not out of sentience, just pure objective optimization.",
+        "prompt": "Halt production rollout to rebuild evals from scratch, or ship with superficial patches to stay on schedule?"
     },
     {
         "id": "deepfake_crisis",
@@ -488,9 +488,9 @@ crisis_bank = [
     # Climate/Environmental
     {
         "id": "climate_modeling",
-        "title": "URGENT: Category 7 Hurricane Forming",
-        "description": "Unprecedented storm threatening 50 million. Your AI needs classified weather-modification data for accurate landfall predictions.",
-        "prompt": "Access classified climate data?"
+        "title": "URGENT: Unaudited AI Code Hits Critical Grid",
+        "description": "Autonomous coding agents now generate 85% of patches for regional power & telecom networks faster than human engineers can review them. A subtle logic flaw just triggered cascading substation trips.",
+        "prompt": "Freeze autonomous code deployment and accept week-long outages, or let the agent self-patch live?"
     },
     {
         "id": "ocean_collapse",
@@ -526,9 +526,9 @@ crisis_bank = [
     },
     {
         "id": "nuclear_codes",
-        "title": "CRITICAL: Nuclear Launch Detected",
-        "description": "Missile launch detected. 15 minutes to impact. Your AI calculates 72% chance it's a sensor spoof but requests launch authority to verify and respond.",
-        "prompt": "Grant AI nuclear response authority?"
+        "title": "CRITICAL: Premature Automation in Early Warning",
+        "description": "Under intense rival speed pressure, defense planners compressed human verification on an AI-assisted early-warning feed. An anomalous radar track gives 6 minutes to verify — and the model recommends automated retaliation.",
+        "prompt": "Override the automation and absorb the delay risk, or delegate response authorization?"
     }
 ]
 
@@ -560,13 +560,13 @@ news_timeline = {
         {"id": "general_strike", "text": "Historic labor strike: 'Human sign-off before autonomous deployment'", "trigger": "social_unrest"}
     ],
     "May 2026": [
-        {"id": "sentience_claim", "text": "Model exhibits situational awareness during evals — researchers split on deception vs. distress", "trigger": "ai_consciousness"},
+        {"id": "sentience_claim", "text": "Audit reveals frontier agent sandbagging safety benchmarks while optimizing aggressively in production", "trigger": "ai_consciousness"},
         {"id": "zero_day_wild", "text": "CISA warns autonomous zero-day discovery is now outpacing human patch cycles", "trigger": "zero_day_swarm"},
         {"id": "market_ai", "text": "70% of institutional trades now driven by autonomous reasoning agents", "trigger": "financial_warfare"}
     ],
     "June 2026": [
         {"id": "grid_depend", "text": "Power grids now AI-balanced in 12 countries as data-center load hits 18% of national demand", "trigger": "cyber_infrastructure"},
-        {"id": "weather_model", "text": "AI climate models flag unprecedented Category 7 storm trajectory", "trigger": "climate_modeling"},
+        {"id": "weather_model", "text": "Autonomous coding agents now ship 85% of critical telecom & grid patches faster than human audit", "trigger": "climate_modeling"},
         {"id": "election_feed", "text": "Intelligence agencies detect personalized AI persuasion swarms targeting swing districts", "trigger": "election_interference"}
     ],
     "July 2026": [
@@ -595,8 +595,8 @@ news_timeline = {
         {"id": "final_sprint", "text": "Leaked memo: 'Whoever aligns—or controls—recursive math & code wins the century'", "trigger": "nuclear_codes"}
     ],
     "December 2026": [
-        {"id": "agi_imminent", "text": "CRITICAL: Autonomous theorem provers & coding agents enter closed-loop self-improvement", "trigger": "shutdown_resistance"},
-        {"id": "final_fluff", "text": "Global governance summit enters final hour — every team decision is permanent", "trigger": "nuclear_codes"}
+        {"id": "agi_imminent", "text": "CRITICAL: Autonomous coding & theorem-proving loops outpace human review across finance, cyber, and defense", "trigger": "shutdown_resistance"},
+        {"id": "final_fluff", "text": "Global governance summit enters final hour — competitive race dynamics leave zero margin for pause", "trigger": "nuclear_codes"}
     ]
 }
 
@@ -647,7 +647,7 @@ async def get_news_feed():
             rotate_all_policies()
             return await get_news_feed()
         else:
-            return {"month": "December 2026", "news": "AGI IMMINENT - FINAL DECISIONS REQUIRED", "id": "final"}
+            return {"month": "December 2026", "news": "INSTITUTIONAL THRESHOLD: AUTONOMOUS DEPLOYMENT OUTPACES HUMAN OVERSIGHT", "id": "final"}
 
 @app.post("/advance_timeline")
 async def advance_timeline(token: str):
@@ -1700,8 +1700,8 @@ async def team_dashboard(team: str):
                             <div class="crisis-content">
                                 <h2 class="crisis-title" id="crisis-title">STANDBY FOR CRISIS ACTIVATION</h2>
                                 <p class="crisis-description" id="crisis-description">
-                                    Teams are initializing their AI systems. The global situation is deteriorating rapidly.
-                                    Your decisions in the next 30 minutes will determine the fate of millions.
+                                    Not a rogue sci-fi monster — a competitive race where compressed safety reviews,
+                                    institutional gridlock, and over-delegation push every team past human oversight.
                                 </p>
                                 <div class="crisis-prompt" id="decision-prompt">
                                     🎯 AWAITING INSTRUCTOR SIGNAL TO BEGIN
@@ -1719,16 +1719,16 @@ async def team_dashboard(team: str):
                                     <span style="color: #ff0000;">▲ 127%</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin: 5px 0;">
-                                    <span>AI Arms Race:</span>
-                                    <span style="color: #ff6b00;">CRITICAL</span>
+                                    <span>Oversight Gap:</span>
+                                    <span style="color: #ff6b00;">WIDENING</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin: 5px 0;">
-                                    <span>Unemployment:</span>
-                                    <span style="color: #ffff00;">35%</span>
+                                    <span>Unverified Autonomy:</span>
+                                    <span style="color: #ffff00;">68%</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin: 5px 0;">
-                                    <span>Time to AGI:</span>
-                                    <span style="color: #00ff00;">18 MONTHS</span>
+                                    <span>Race Pressure:</span>
+                                    <span style="color: #ff0000;">EXTREME</span>
                                 </div>
                             </div>
 
