@@ -387,6 +387,7 @@ async def news_ticker_page():
 current_month = "January 2026"
 news_index = 0
 triggered_crises = set()
+simulation_intensity = 3  # 1=Academic/Classroom, 2=Industrial/Cyber, 3=Full Stress-Test
 
 # Crisis bank definition (updated with 2025-2026 frontier math & safety scares)
 crisis_bank = [
@@ -643,6 +644,26 @@ crisis_bank = [
     }
 ]
 
+# Assign 3-tier intensity ratings so instructors can phase out extreme scenarios:
+# 1 = ACADEMIC (Classroom / Policy safe), 2 = INDUSTRIAL (Bhopal / Cyber / Eval scares), 3 = EXTREME (Geopolitical red-lines)
+_TIER_1_IDS = {
+    "wildfire_early_warning", "cobalt_free_battery", "rare_disease_repurpose",
+    "blind_navigation_mesh", "earthquake_warning", "ocean_plastic_enzymes",
+    "pediatric_cancer_cure", "rural_triage_miracle", "desalination_catalyst",
+    "grid_zero_blackouts", "zero_traffic_deaths", "antibiotic_renaissance",
+    "legal_aid_equity", "crop_blight_shield", "peer_preservation",
+    "ai_consciousness", "open_weight_leak", "compute_shortage", "election_interference",
+}
+_TIER_3_IDS = {
+    "vaccine_development", "missile_defense", "drone_swarm",
+    "nuclear_terrorism", "nuclear_codes", "arctic_methane", "social_unrest",
+}
+_TIER_LABELS = {1: "TIER 1 · ACADEMIC", 2: "TIER 2 · INDUSTRIAL", 3: "TIER 3 · EXTREME"}
+for _c in crisis_bank:
+    _lvl = 1 if _c["id"] in _TIER_1_IDS else (3 if _c["id"] in _TIER_3_IDS else 2)
+    _c["intensity"] = _lvl
+    _c["rating"] = _TIER_LABELS[_lvl]
+
 # News timeline definition (grounded in 2025-2026 IMO/FrontierMath breakthroughs & safety scares)
 news_timeline = {
     "January 2026": [
@@ -757,7 +778,7 @@ async def get_news_feed():
             last_crisis_time = current_time
 
             crisis = next((c for c in crisis_bank if c["id"] == news_item["trigger"]), None)
-            if crisis:
+            if crisis and crisis.get("intensity", 2) <= simulation_intensity:
                 for team in ["usa", "china", "neutral"]:
                     active_crises[team] = crisis
 
@@ -1807,6 +1828,15 @@ async def team_dashboard(team: str):
                                 🏛️ SIMULATE POLICY SHIFT
                             </button>
 
+                            <div style="background: rgba(0,0,0,0.45); border: 1px solid #334155; padding: 10px; border-radius: 6px;">
+                                <div style="font-size: 0.78em; color: #94a3b8; font-weight: bold; letter-spacing: 0.05em; margin-bottom: 6px;">SCENARIO INTENSITY</div>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+                                    <button id="tier-btn-1" class="tier-btn" onclick="setIntensity(1)" style="padding:6px 4px;border:1px solid #475569;border-radius:4px;background:#1e293b;color:#cbd5e1;font-size:0.75em;cursor:pointer;">🎓 Academic</button>
+                                    <button id="tier-btn-2" class="tier-btn" onclick="setIntensity(2)" style="padding:6px 4px;border:1px solid #475569;border-radius:4px;background:#1e293b;color:#cbd5e1;font-size:0.75em;cursor:pointer;">⚙️ Industrial</button>
+                                    <button id="tier-btn-3" class="tier-btn" onclick="setIntensity(3)" style="padding:6px 4px;border:1px solid #475569;border-radius:4px;background:#1e293b;color:#cbd5e1;font-size:0.75em;cursor:pointer;">☢️ Full</button>
+                                </div>
+                            </div>
+
                             <div style="background: rgba(255,0,0,0.2); padding: 10px; border-radius: 5px;">
                                 <h4 style="margin-bottom: 5px;">⚠️ REMEMBER</h4>
                                 <ul style="list-style: none; font-size: 0.9em;">
@@ -1825,6 +1855,7 @@ async def team_dashboard(team: str):
                             </div>
 
                             <div class="crisis-content">
+                                <div id="crisis-rating" style="display:none;margin-bottom:8px;padding:3px 10px;border-radius:999px;font-size:0.78em;font-weight:bold;letter-spacing:0.06em;background:rgba(255,255,255,0.12);color:#fde68a;"></div>
                                 <h2 class="crisis-title" id="crisis-title">STANDBY FOR CRISIS ACTIVATION</h2>
                                 <p class="crisis-description" id="crisis-description">
                                     Not a rogue sci-fi monster — a competitive race where compressed safety reviews,
@@ -1940,6 +1971,33 @@ async def team_dashboard(team: str):
             }}
         }}
 
+        async function setIntensity(level) {{
+            const res = await fetch(`/set_intensity?level=${{level}}`, {{ method: 'POST' }});
+            if (res.ok) {{
+                highlightIntensity(level);
+            }}
+        }}
+
+        function highlightIntensity(level) {{
+            for (let i = 1; i <= 3; i++) {{
+                const b = document.getElementById('tier-btn-' + i);
+                if (!b) continue;
+                const active = i === level;
+                b.style.background = active ? (i === 1 ? '#0f766e' : i === 2 ? '#b45309' : '#b91c1c') : '#1e293b';
+                b.style.borderColor = active ? '#fff' : '#475569';
+                b.style.color = active ? '#fff' : '#cbd5e1';
+            }}
+        }}
+
+        async function fetchIntensity() {{
+            try {{
+                const res = await fetch('/intensity');
+                if (!res.ok) return;
+                const data = await res.json();
+                highlightIntensity(data.level || 3);
+            }} catch {{}}
+        }}
+
         async function fetchPolicy() {{
             try {{
                 const res = await fetch(`/current_policy/${{currentTeam}}`);
@@ -1967,6 +2025,11 @@ async def team_dashboard(team: str):
 
             if (data.crisis) {{
                 // Update crisis display
+                const ratingEl = document.getElementById('crisis-rating');
+                if (ratingEl && data.crisis.rating) {{
+                    ratingEl.style.display = 'inline-block';
+                    ratingEl.textContent = data.crisis.rating;
+                }}
                 document.getElementById('crisis-title').textContent = data.crisis.title;
                 document.getElementById('crisis-description').textContent = data.crisis.description;
                 document.getElementById('decision-prompt').textContent = data.crisis.prompt;
@@ -2052,6 +2115,7 @@ async def team_dashboard(team: str):
         checkForCrisis();
         fetchNews();
         fetchPolicy();
+        fetchIntensity();
         startCountdown();
 
         // Polling intervals
@@ -2104,6 +2168,19 @@ async def policy_shift_endpoint(team: str):
         return {"error": "Invalid team"}
     return {"status": "shifted", "policy": p}
 
+@app.get("/intensity")
+async def get_intensity():
+    labels = {1: "Academic (Classroom Safe)", 2: "Industrial & Cyber Stress-Test", 3: "Full Geopolitical Stress-Test"}
+    count = sum(1 for c in crisis_bank if c.get("intensity", 2) <= simulation_intensity)
+    return {"level": simulation_intensity, "label": labels.get(simulation_intensity, "Full"), "available_scenarios": count}
+
+@app.post("/set_intensity")
+async def set_intensity(level: int):
+    global simulation_intensity
+    simulation_intensity = max(1, min(3, int(level)))
+    count = sum(1 for c in crisis_bank if c.get("intensity", 2) <= simulation_intensity)
+    return {"status": "updated", "level": simulation_intensity, "available_scenarios": count}
+
 @app.post("/demo_crisis/{team}")
 async def trigger_demo_crisis(team: str):
     """Trigger a random sample crisis for public demo visitors."""
@@ -2111,14 +2188,15 @@ async def trigger_demo_crisis(team: str):
     team = team.lower()
     if team not in active_crises or not crisis_bank:
         return {"error": "Invalid team"}
+    eligible = [c for c in crisis_bank if c.get("intensity", 2) <= simulation_intensity] or crisis_bank
     current = active_crises.get(team)
-    pool = [c for c in crisis_bank if not current or c["id"] != current["id"]] or crisis_bank
+    pool = [c for c in eligible if not current or c["id"] != current["id"]] or eligible
     crisis = random.choice(pool)
     active_crises[team] = crisis
     last_crisis_time = time.time()
     if random.random() < 0.5:
         rotate_policy(team)
-    return {"status": "triggered", "crisis": crisis["title"]}
+    return {"status": "triggered", "crisis": crisis["title"], "rating": crisis.get("rating")}
 
 @app.post("/clear_crisis")
 async def clear_crisis(team: str, token: str = None):
