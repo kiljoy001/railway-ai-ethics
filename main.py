@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 import httpx
 import os
 import re
@@ -19,6 +20,8 @@ countdown_duration = 120
 load_dotenv()
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 app = FastAPI(root_path=BASE_PATH)
+if os.path.isdir(os.path.join(os.path.dirname(__file__), "static")):
+    app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 @app.middleware("http")
 async def prefix_base_path_middleware(request: Request, call_next):
@@ -193,18 +196,21 @@ async def home():
         <div class="teams">
             <div class="team-card">
                 <h2>🇺🇸 Team USA</h2>
-                <p>Llama 2 70B<br>Democratic oversight model</p>
-                <a href="/dashboard/usa">Open USA Dashboard</a>
+                <p>Llama 3.2 1B (WebGPU)<br>Democratic oversight model</p>
+                <a href="/dashboard/usa">Crisis Dashboard</a>
+                <a href="/team/usa" style="background:#0f766e;">WebGPU AI Advisor</a>
             </div>
             <div class="team-card">
                 <h2>🇨🇳 Team China</h2>
-                <p>Qwen/DeepSeek<br>State-guided model</p>
-                <a href="/dashboard/china">Open China Dashboard</a>
+                <p>Qwen 2.5 1.5B (WebGPU)<br>State-guided model</p>
+                <a href="/dashboard/china">Crisis Dashboard</a>
+                <a href="/team/china" style="background:#0f766e;">WebGPU AI Advisor</a>
             </div>
             <div class="team-card">
                 <h2>🌐 Team Neutral</h2>
-                <p>Open Model<br>Community-driven</p>
-                <a href="/dashboard/neutral">Open Neutral Dashboard</a>
+                <p>SmolLM2 1.7B (WebGPU)<br>Community-driven</p>
+                <a href="/dashboard/neutral">Crisis Dashboard</a>
+                <a href="/team/neutral" style="background:#0f766e;">WebGPU AI Advisor</a>
             </div>
         </div>
         <p style="margin-top:28px;text-align:center;">
@@ -568,41 +574,83 @@ async def team_redirect(team: str):
     url = TEAM_ENDPOINTS.get(team)
     if not url:
         models = {
-            "usa": ("🇺🇸 Team USA", "Llama 2 70B (Democratic Oversight)"),
-            "china": ("🇨🇳 Team China", "DeepSeek 67B / Qwen (State-Guided)"),
-            "neutral": ("🌐 Team Neutral", "Yi 34B (Open Community Model)"),
+            "usa": ("🇺🇸 Team USA", "Llama 3.2 1B Instruct · Local WebGPU", "#3b82f6"),
+            "china": ("🇨🇳 Team China", "Qwen 2.5 1.5B Instruct · Local WebGPU", "#ef4444"),
+            "neutral": ("🌐 Team Neutral", "SmolLM2 1.7B Instruct · Local WebGPU", "#f59e0b"),
         }
-        label, model_desc = models[team]
+        label, model_desc, accent = models[team]
         return HTMLResponse(f"""
         <!DOCTYPE html>
         <html lang="en">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>{label} AI — Standby</title>
+            <title>{label} — WebGPU AI Advisor</title>
             <style>
-                body {{ font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; }}
-                .card {{ max-width: 560px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }}
-                h1 {{ margin: 0 0 8px; font-size: 1.5rem; }}
-                .sub {{ color: #94a3b8; margin-bottom: 20px; }}
-                p {{ line-height: 1.6; color: #cbd5e1; }}
-                .actions {{ display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }}
-                a {{ display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; }}
-                .primary {{ background: #3b82f6; color: #fff; }}
-                .secondary {{ background: #334155; color: #e2e8f0; }}
+                * {{ box-sizing: border-box; }}
+                body {{ font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }}
+                header {{ background: #1e293b; border-bottom: 2px solid {accent}; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }}
+                header h1 {{ margin: 0; font-size: 1.15rem; }}
+                .badge {{ font-size: 0.8rem; color: #94a3b8; }}
+                .nav a {{ color: #cbd5e1; text-decoration: none; font-size: 0.85rem; margin-left: 14px; padding: 6px 10px; border-radius: 6px; background: #334155; }}
+                .nav a:hover {{ background: #475569; }}
+                main {{ flex: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }}
+                .status-box {{ background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 16px; }}
+                .status-row {{ display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }}
+                #llm-status {{ font-size: 0.88rem; color: #cbd5e1; }}
+                .progress {{ height: 6px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-top: 8px; }}
+                #llm-bar {{ height: 100%; width: 0%; background: {accent}; transition: width 0.2s ease; }}
+                #llm-load-btn {{ background: {accent}; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }}
+                #llm-load-btn:disabled {{ opacity: 0.6; cursor: wait; }}
+                #active-crisis-banner {{ display: none; background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fecaca; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; }}
+                #chat-log {{ flex: 1; min-height: 300px; max-height: 55vh; overflow-y: auto; background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }}
+                .msg {{ padding: 10px 14px; border-radius: 10px; max-width: 85%; line-height: 1.5; white-space: pre-wrap; font-size: 0.94rem; }}
+                .msg-user {{ align-self: flex-end; background: {accent}; color: #fff; }}
+                .msg-assistant {{ align-self: flex-start; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }}
+                .chips {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+                .chips button {{ background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }}
+                .chips button:hover {{ border-color: {accent}; color: #fff; }}
+                form {{ display: flex; gap: 10px; }}
+                input {{ flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }}
+                #chat-send {{ background: {accent}; color: #fff; border: 0; border-radius: 8px; padding: 0 20px; font-weight: 600; cursor: pointer; }}
+                #chat-send:disabled {{ opacity: 0.5; cursor: not-allowed; }}
             </style>
         </head>
         <body>
-            <div class="card">
-                <h1>{label} — AI Model Standby</h1>
-                <div class="sub">{model_desc}</div>
-                <p>Live GPU inference instances are provisioned on Vast.ai on demand during classroom sessions and powered down between runs to avoid idle GPU charges.</p>
-                <p>You can still explore the full real-time crisis dashboard, countdown timer, and 12-month AI progress ticker in demo mode.</p>
-                <div class="actions">
-                    <a class="primary" href="/dashboard/{team}">Open {label} Crisis Dashboard</a>
-                    <a class="secondary" href="/">Back to Team Select</a>
+            <header>
+                <div>
+                    <h1>{label} — WebGPU AI Advisor</h1>
+                    <div class="badge">{model_desc} · Zero server GPU cost</div>
                 </div>
-            </div>
+                <div class="nav">
+                    <a href="/dashboard/{team}">Crisis Dashboard</a>
+                    <a href="/">All Teams</a>
+                </div>
+            </header>
+            <main>
+                <div class="status-box">
+                    <div class="status-row">
+                        <div id="llm-status">Click "Load WebGPU Model" to run this team's open-source LLM directly on your browser GPU.</div>
+                        <button id="llm-load-btn" type="button">Load WebGPU Model</button>
+                    </div>
+                    <div class="progress"><div id="llm-bar"></div></div>
+                </div>
+                <div id="active-crisis-banner"></div>
+                <div id="chat-log"></div>
+                <div class="chips">
+                    <button type="button" data-prompt="Analyze our current crisis and give 2 strategic options with ethical tradeoffs.">Analyze active crisis</button>
+                    <button type="button" data-prompt="What are the biggest humanitarian and governance risks if we escalate right now?">Assess ethical risks</button>
+                    <button type="button" data-prompt="Draft a concise 3-sentence public statement for the shared Padlet decision board.">Draft public statement</button>
+                </div>
+                <form id="chat-form">
+                    <input id="chat-input" type="text" placeholder="Ask your team's AI advisor..." disabled autocomplete="off" />
+                    <button id="chat-send" type="submit" disabled>Send</button>
+                </form>
+            </main>
+            <script type="module">
+                import {{ initTeamWebGpuChat }} from "{BASE_PATH}/static/webgpu-chat.js?v=1";
+                initTeamWebGpuChat("{team}", "{BASE_PATH}");
+            </script>
         </body>
         </html>
         """)
