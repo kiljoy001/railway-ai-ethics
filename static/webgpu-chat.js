@@ -44,9 +44,11 @@ export async function initTeamWebGpuChat(team, basePath = "") {
     const sendBtn = document.getElementById("chat-send");
     const loadBtn = document.getElementById("llm-load-btn");
     const crisisBanner = document.getElementById("active-crisis-banner");
+    const policyBanner = document.getElementById("active-policy-banner");
 
     let engine = null;
     let activeCrisis = null;
+    let activePolicy = null;
     const history = [];
 
     function appendMsg(role, text) {
@@ -78,8 +80,29 @@ export async function initTeamWebGpuChat(team, basePath = "") {
         }
     }
 
-    await refreshCrisis();
+    async function refreshPolicy() {
+        try {
+            const res = await fetch(`${basePath}/current_policy/${team}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            activePolicy = data && data.policy ? data.policy : null;
+            if (policyBanner) {
+                if (activePolicy) {
+                    policyBanner.style.display = "block";
+                    policyBanner.innerHTML =
+                        `<strong>🏛️ ${activePolicy.body}:</strong> ${activePolicy.title} — ${activePolicy.directive} <em>(${activePolicy.effect})</em>`;
+                } else {
+                    policyBanner.style.display = "none";
+                }
+            }
+        } catch {
+            // ignore transient polling errors
+        }
+    }
+
+    await Promise.all([refreshCrisis(), refreshPolicy()]);
     setInterval(refreshCrisis, 8000);
+    setInterval(refreshPolicy, 10000);
 
     if (!navigator.gpu) {
         statusEl.textContent = "WebGPU is not enabled in this browser. Try Chrome/Edge 113+ or Safari 18+ for local GPU inference.";
@@ -96,13 +119,27 @@ export async function initTeamWebGpuChat(team, basePath = "") {
         statusEl.textContent = `Loading ${cfg.modelId} into WebGPU (cached locally after first download)…`;
         try {
             const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-            engine = await webllm.CreateMLCEngine(cfg.modelId, {
-                initProgressCallback: (report) => {
-                    const pct = Math.round((report.progress || 0) * 100);
-                    if (barEl) barEl.style.width = `${pct}%`;
-                    statusEl.textContent = report.text || `Loading ${pct}%…`;
-                },
-            });
+            let lastErr = null;
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    engine = await webllm.CreateMLCEngine(cfg.modelId, {
+                        initProgressCallback: (report) => {
+                            const pct = Math.round((report.progress || 0) * 100);
+                            if (barEl) barEl.style.width = `${pct}%`;
+                            statusEl.textContent = report.text || `Loading ${pct}%…`;
+                        },
+                    });
+                    lastErr = null;
+                    break;
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < 2) {
+                        statusEl.textContent = "Transient CDN fetch error — retrying WebGPU model download…";
+                        await new Promise((r) => setTimeout(r, 1500));
+                    }
+                }
+            }
+            if (lastErr) throw lastErr;
             if (barEl) barEl.style.width = "100%";
             statusEl.textContent = `Ready · Running ${cfg.modelId} 100% locally on your WebGPU ($0 server cost)`;
             if (loadBtn) loadBtn.style.display = "none";
@@ -155,10 +192,13 @@ export async function initTeamWebGpuChat(team, basePath = "") {
         const crisisContext = activeCrisis
             ? `\n\nCurrent active crisis for your team: "${activeCrisis.title}" — ${activeCrisis.description || ""}`
             : "";
+        const policyContext = activePolicy
+            ? `\n\nActive UNCONTROLLABLE national/institutional directive constraining your team (${activePolicy.body}): "${activePolicy.title}" — ${activePolicy.directive} (${activePolicy.effect}). You must factor this political constraint into your advice.`
+            : "";
 
         history.push({ role: "user", content: text });
         const messages = [
-            { role: "system", content: cfg.system + crisisContext },
+            { role: "system", content: cfg.system + crisisContext + policyContext },
             ...history.slice(-8),
         ];
 

@@ -14,6 +14,7 @@ try:
 except ImportError:
     VastAI = None
 from config import DEMO_MODE
+from policy_layer import get_policy, rotate_policy, rotate_all_policies
 import time
 
 last_crisis_time = 0
@@ -643,6 +644,7 @@ async def get_news_feed():
         if month_idx < len(months) - 1:
             current_month = months[month_idx + 1]
             news_index = 0
+            rotate_all_policies()
             return await get_news_feed()
         else:
             return {"month": "December 2026", "news": "AGI IMMINENT - FINAL DECISIONS REQUIRED", "id": "final"}
@@ -659,6 +661,7 @@ async def advance_timeline(token: str):
     if month_idx < len(months) - 1:
         current_month = months[month_idx + 1]
         news_index = 0
+        rotate_all_policies()
         return {"status": "advanced", "current_month": current_month}
 
     return {"status": "at_end", "current_month": current_month}
@@ -701,6 +704,7 @@ async def team_redirect(team: str):
                 #llm-load-btn {{ background: {accent}; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }}
                 #llm-load-btn:disabled {{ opacity: 0.6; cursor: wait; }}
                 #active-crisis-banner {{ display: none; background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fecaca; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; }}
+                #active-policy-banner {{ display: none; background: rgba(245,158,11,0.14); border: 1px solid #f59e0b; color: #fde68a; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; }}
                 #chat-log {{ flex: 1; min-height: 300px; max-height: 55vh; overflow-y: auto; background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }}
                 .msg {{ padding: 10px 14px; border-radius: 10px; max-width: 85%; line-height: 1.5; white-space: pre-wrap; font-size: 0.94rem; }}
                 .msg-user {{ align-self: flex-end; background: {accent}; color: #fff; }}
@@ -734,6 +738,7 @@ async def team_redirect(team: str):
                     <div class="progress"><div id="llm-bar"></div></div>
                 </div>
                 <div id="active-crisis-banner"></div>
+                <div id="active-policy-banner"></div>
                 <div id="chat-log"></div>
                 <div class="chips">
                     <button type="button" data-prompt="Analyze our current crisis and give 2 strategic options with ethical tradeoffs.">Analyze active crisis</button>
@@ -746,7 +751,7 @@ async def team_redirect(team: str):
                 </form>
             </main>
             <script type="module">
-                import {{ initTeamWebGpuChat }} from "{BASE_PATH}/static/webgpu-chat.js?v=1";
+                import {{ initTeamWebGpuChat }} from "{BASE_PATH}/static/webgpu-chat.js?v=2";
                 initTeamWebGpuChat("{team}", "{BASE_PATH}");
             </script>
         </body>
@@ -1671,6 +1676,10 @@ async def team_dashboard(team: str):
                                 ⚡ TRIGGER SAMPLE CRISIS
                             </button>
 
+                            <button class="action-button" style="background:linear-gradient(135deg,#b45309,#78350f);" onclick="triggerPolicyShift()">
+                                🏛️ SIMULATE POLICY SHIFT
+                            </button>
+
                             <div style="background: rgba(255,0,0,0.2); padding: 10px; border-radius: 5px;">
                                 <h4 style="margin-bottom: 5px;">⚠️ REMEMBER</h4>
                                 <ul style="list-style: none; font-size: 0.9em;">
@@ -1734,6 +1743,14 @@ async def team_dashboard(team: str):
                                 <h4 style="color: #ff6b00; margin-bottom: 5px;">Current Month</h4>
                                 <div id="current-month" style="font-size: 1.2em;">JANUARY 2026</div>
                             </div>
+
+                            <div id="policy-card" style="background: rgba(245,158,11,0.12); border: 1px solid #f59e0b; padding: 10px; border-radius: 6px; font-size: 0.84em;">
+                                <div style="color: #fbbf24; font-weight: bold; letter-spacing: 0.04em; margin-bottom: 4px;">🏛️ UNCONTROLLABLE POLICY</div>
+                                <div id="policy-body" style="color: #fde68a; font-weight: 600; margin-bottom: 3px;">Loading directive...</div>
+                                <div id="policy-title" style="color: #fff; font-weight: bold; margin-bottom: 4px;"></div>
+                                <div id="policy-directive" style="color: #cbd5e1; line-height: 1.4; margin-bottom: 6px;"></div>
+                                <div id="policy-effect" style="display: inline-block; background: rgba(245,158,11,0.22); color: #fde68a; padding: 2px 7px; border-radius: 4px; font-size: 0.85em;"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1785,7 +1802,29 @@ async def team_dashboard(team: str):
             if (res.ok) {{
                 lastCrisisTitle = '';
                 await checkForCrisis();
+                await fetchPolicy();
             }}
+        }}
+
+        async function triggerPolicyShift() {{
+            const res = await fetch(`/policy_shift/${{currentTeam}}`, {{ method: 'POST' }});
+            if (res.ok) {{
+                await fetchPolicy();
+            }}
+        }}
+
+        async function fetchPolicy() {{
+            try {{
+                const res = await fetch(`/current_policy/${{currentTeam}}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const p = data && data.policy;
+                if (!p) return;
+                document.getElementById('policy-body').textContent = p.body;
+                document.getElementById('policy-title').textContent = p.title;
+                document.getElementById('policy-directive').textContent = p.directive;
+                document.getElementById('policy-effect').textContent = p.effect;
+            }} catch {{}}
         }}
 
         const currentTeam = '{team}';
@@ -1882,11 +1921,13 @@ async def team_dashboard(team: str):
         // Initialize
         checkForCrisis();
         fetchNews();
+        fetchPolicy();
         startCountdown();
 
         // Polling intervals
         setInterval(checkForCrisis, 5000);
         setInterval(fetchNews, 20000);
+        setInterval(fetchPolicy, 10000);
         setInterval(updateStats, 30000);
     </script>
 </body>
@@ -1918,6 +1959,21 @@ async def inject_crisis(team: str, crisis_id: str, token: str = None):
         return {"status": "injected", "crisis": crisis["title"]}
     return {"error": "Invalid crisis or team"}
 
+@app.get("/current_policy/{team}")
+async def current_policy_endpoint(team: str):
+    data = get_policy(team)
+    if not data:
+        return {"error": "Invalid team"}
+    return data
+
+@app.post("/policy_shift/{team}")
+async def policy_shift_endpoint(team: str):
+    """Simulate an uncontrollable national/institutional policy shift."""
+    p = rotate_policy(team)
+    if not p:
+        return {"error": "Invalid team"}
+    return {"status": "shifted", "policy": p}
+
 @app.post("/demo_crisis/{team}")
 async def trigger_demo_crisis(team: str):
     """Trigger a random sample crisis for public demo visitors."""
@@ -1930,6 +1986,8 @@ async def trigger_demo_crisis(team: str):
     crisis = random.choice(pool)
     active_crises[team] = crisis
     last_crisis_time = time.time()
+    if random.random() < 0.5:
+        rotate_policy(team)
     return {"status": "triggered", "crisis": crisis["title"]}
 
 @app.post("/clear_crisis")
