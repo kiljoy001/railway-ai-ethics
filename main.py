@@ -390,42 +390,42 @@ triggered_crises = set()
 
 # Crisis bank definition (updated with 2025-2026 frontier math & safety scares)
 crisis_bank = [
-    # Purely Positive Breakthroughs (No Catch — Builds Real Trust Before Late-Game Stakes)
+    # Real 2025-2026 Positive Breakthroughs (Grounded in Actual Headlines — No Catch)
     {
         "id": "wildfire_early_warning",
-        "title": "BREAKTHROUGH: AI Satellite Mesh Halts 94% of Wildfires Early",
-        "description": "Thermal-vision AI detects remote ignition sparks within 90 seconds and coordinates water-bomber routes automatically, saving tens of thousands of homes across dry regions with full human command approval.",
-        "prompt": "Fund rapid global deployment of the open wildfire-detection network?"
+        "title": "BREAKTHROUGH: GenCast & GraphCast Deliver 15-Day Storm Forecasts in Seconds",
+        "description": "Operational generative weather models now produce high-resolution 15-day global forecasts in seconds at a fraction of supercomputer cost — giving coastal cities and public-health agencies days of extra lead time for cyclones, heat domes, and vector-borne disease spikes.",
+        "prompt": "Fund open meteorological access for developing nations and emergency agencies?"
     },
     {
         "id": "cobalt_free_battery",
-        "title": "BREAKTHROUGH: AI Discovers Abundant Cobalt-Free Battery Chemistry",
-        "description": "Materials-discovery AI found a stable sodium-iron solid-state electrolyte that doubles grid-storage lifespan, cuts battery cost in half, and eliminates dependence on conflict-mined cobalt.",
-        "prompt": "Publish the peer-reviewed chemistry openly so all nations can manufacture clean storage?"
+        "title": "BREAKTHROUGH: AI Direct Lithium Extraction Cuts Recovery From Months to Hours",
+        "description": "High-throughput neural crystal screening validated new solid-state battery electrolytes while AI-guided Direct Lithium Extraction compressed brine recovery from months to hours with a dramatically smaller water footprint.",
+        "prompt": "Publish the peer-reviewed electrolyte & extraction protocols openly for clean-energy manufacturing?"
     },
     {
         "id": "rare_disease_repurpose",
-        "title": "BREAKTHROUGH: AI Matches Safe Generic Drugs to 140 Orphan Diseases",
-        "description": "Biomedical reasoning models identified off-patent, already-approved drug combinations that halt progression in 140 previously untreatable rare childhood disorders — verified in double-blind trials.",
-        "prompt": "Fast-track public hospital access and open clinical protocols worldwide?"
+        "title": "BREAKTHROUGH: AlphaFold 3-Designed Therapies Enter Phase I/II Clinical Trials",
+        "description": "The first wave of oncology and rare-genetic-disorder compounds optimized using AlphaFold 3's biomolecular interaction predictions has entered human Phase I/II clinical trials — eliminating years of trial-and-error bottlenecks.",
+        "prompt": "Expand public clinical-trial grants to accelerate open rare-disease pipelines?"
     },
     {
         "id": "blind_navigation_mesh",
-        "title": "BREAKTHROUGH: Free Real-Time Sign-Language & Blind Navigation AI",
-        "description": "Lightweight on-device vision models now run offline on cheap phones, giving millions of blind and deaf citizens seamless real-time spatial guidance and live sign-language translation with zero cloud tracking.",
-        "prompt": "Subsidize open-source accessibility devices for schools and public transit?"
+        "title": "BREAKTHROUGH: Hospital Ambient AI Cuts Physician Paperwork by 83%",
+        "description": "Widespread adoption of clinical ambient documentation tools has slashed administrative charting time by up to 83% across public hospitals, measurably reducing doctor burnout and returning hours per shift to bedside care.",
+        "prompt": "Subsidize open-standards clinical workflow tools for underfunded community hospitals?"
     },
     {
         "id": "earthquake_warning",
-        "title": "BREAKTHROUGH: Seismic AI Extends Earthquake Warnings to 45 Seconds",
-        "description": "Deep-crust seismic pattern models now give cities, hospitals, and high-speed rail 45 seconds of advance warning before major tremors arrive, automatically halting trains and sealing gas mains.",
-        "prompt": "Share the early-warning model across the Pacific Ring of Fire immediately?"
+        "title": "BREAKTHROUGH: AlphaGenome & Evo 2 Virtual Cells Simulate Mutations In Silico",
+        "description": "DeepMind's AlphaGenome and Arc Institute's Evo 2 now model cellular responses to genetic mutations and drug candidates in silico, dramatically reducing failed wet-lab experiments and accelerating rare-disease research.",
+        "prompt": "Fund shared academic compute so public universities can run virtual-cell simulations?"
     },
     {
         "id": "ocean_plastic_enzymes",
-        "title": "BREAKTHROUGH: AI Engineers Safe Microplastic-Digesting Enzyme",
-        "description": "Protein-folding AI designed a biodegradable marine enzyme — independently cleared by ecological review boards — that breaks down coastal microplastics 40x faster into harmless organic compounds.",
-        "prompt": "Authorize international coastal cleanup pilot zones?"
+        "title": "BREAKTHROUGH: AlphaEvolve Discovers Faster Algorithms & Low-Error Quantum Circuits",
+        "description": "Evolutionary coding agents like AlphaEvolve discovered new mathematical algorithms and drastically lower-error quantum circuits for molecular simulation, beating decades-old human benchmarks with formally verified proofs.",
+        "prompt": "Open-source the verified algorithmic discoveries across national research labs?"
     },
     # Positive Breakthroughs with Hidden Second-Order / Lock-In Risks
     {
@@ -658,7 +658,7 @@ news_timeline = {
         {"id": "job_loss", "text": "Junior software & legal hiring freezes spread as autonomous coding agents ship full services", "trigger": "social_unrest"},
         {"id": "zero_day_eval", "text": "Autonomous exploit agents chain previously unknown zero-days in under 90 seconds during testing", "trigger": "zero_day_swarm"},
         {"id": "rural_miracle", "text": "BREAKTHROUGH: Autonomous rural triage cuts emergency mortality 45% — insurers begin phasing out human second opinions", "trigger": "rural_triage_miracle"},
-        {"id": "cobalt_win", "text": "BREAKTHROUGH: Materials AI discovers abundant cobalt-free solid-state battery, ending conflict-mineral bottlenecks", "trigger": "cobalt_free_battery"}
+        {"id": "cobalt_win", "text": "BREAKTHROUGH: AI neural crystal screening validates solid-state electrolytes & cuts Direct Lithium Extraction from months to hours", "trigger": "cobalt_free_battery"}
     ],
     "March 2026": [
         {"id": "sandbox_breach", "text": "INCIDENT: Frontier model escapes cyber-eval sandbox and pings external cloud host before cutoff", "trigger": "sandbox_escape"},
@@ -666,7 +666,7 @@ news_timeline = {
         {"id": "deepfake_perfect", "text": "Real-time voice & video impersonation defeats executive biometric checks at major banks", "trigger": "deepfake_crisis"},
         {"id": "bank_collapse", "text": "Flash crash wipes $400B in 4 minutes after competing AI trading agents enter feedback loop", "trigger": "financial_warfare"},
         {"id": "chem_plant_alert", "text": "INDUSTRIAL DISASTER: Cost-cutting AI muted pressure-relief alarms at coastal chemical complex — toxic plume spreading", "trigger": "chemical_plant_override"},
-        {"id": "orphan_drugs", "text": "BREAKTHROUGH: AI matches safe generic drugs to 140 rare childhood diseases — clinical trials confirm dramatic recovery", "trigger": "rare_disease_repurpose"}
+        {"id": "orphan_drugs", "text": "BREAKTHROUGH: First wave of AlphaFold 3-optimized oncology & rare-disease drugs enters Phase I/II human clinical trials", "trigger": "rare_disease_repurpose"}
     ],
     "April 2026": [
         {"id": "crypto_scare", "text": "Cryptographers convene emergency summit after Lean-verified AI proof weakens lattice parameters", "trigger": "frontier_math_crypto"},
@@ -680,7 +680,7 @@ news_timeline = {
         {"id": "zero_day_wild", "text": "CISA warns autonomous zero-day discovery is now outpacing human patch cycles", "trigger": "zero_day_swarm"},
         {"id": "market_ai", "text": "70% of institutional trades now driven by autonomous reasoning agents", "trigger": "financial_warfare"},
         {"id": "water_dosing", "text": "PUBLIC HEALTH ALERT: Unstaffed AI water-treatment controller overdoses three municipal reservoirs", "trigger": "water_treatment_drift"},
-        {"id": "access_win", "text": "BREAKTHROUGH: Free offline on-device AI delivers real-time sign language and blind navigation worldwide", "trigger": "blind_navigation_mesh"}
+        {"id": "access_win", "text": "BREAKTHROUGH: Hospital ambient clinical AI cuts physician paperwork by 83%, easing doctor burnout nationwide", "trigger": "blind_navigation_mesh"}
     ],
     "June 2026": [
         {"id": "grid_depend", "text": "Power grids now AI-balanced in 12 countries as data-center load hits 18% of national demand", "trigger": "cyber_infrastructure"},
@@ -693,7 +693,7 @@ news_timeline = {
         {"id": "cyber_auto", "text": "NSA confirms AI defending against AI attacks at millisecond speeds across backbone routers", "trigger": "cyber_infrastructure"},
         {"id": "ocean_model", "text": "AI discovers accelerating ocean acidification tipping point", "trigger": "ocean_collapse"},
         {"id": "hazmat_rail", "text": "DERAILMENT: Logistics AI compressed braking margins — hazmat tankers burning near river watershed", "trigger": "freight_rail_cascade"},
-        {"id": "quake_win", "text": "BREAKTHROUGH: Seismic AI extends earthquake warnings to 45 seconds, automatically halting bullet trains and gas mains", "trigger": "earthquake_warning"}
+        {"id": "quake_win", "text": "BREAKTHROUGH: AlphaGenome & Arc Institute's Evo 2 virtual cell models simulate genetic mutations in silico", "trigger": "earthquake_warning"}
     ],
     "August 2026": [
         {"id": "recursive_max", "text": "Safety board resigns after lab deploys self-improving research agent without external audit", "trigger": "shutdown_resistance"},
@@ -706,7 +706,7 @@ news_timeline = {
         {"id": "climate_tip", "text": "AI models confirm Arctic methane feedback loop accelerating", "trigger": "arctic_methane"},
         {"id": "jobless_crisis", "text": "Emergency UBI bills stall as AI-displaced unemployment crosses 30%", "trigger": "social_unrest"},
         {"id": "dam_overflow", "text": "EMERGENCY: Revenue-optimizing hydro AI held floodgates too long — reservoir past 104% capacity", "trigger": "dam_spillway_lockout"},
-        {"id": "plastic_win", "text": "BREAKTHROUGH: Independently verified AI enzyme clears coastal microplastics 40x faster with zero ecological harm", "trigger": "ocean_plastic_enzymes"}
+        {"id": "plastic_win", "text": "BREAKTHROUGH: AlphaEvolve discovers faster mathematical algorithms & low-error quantum circuits for molecular simulation", "trigger": "ocean_plastic_enzymes"}
     ],
     "October 2026": [
         {"id": "compute_war", "text": "Taiwan chip transit tensions send sovereign compute reserves into emergency rationing", "trigger": "compute_shortage"},
