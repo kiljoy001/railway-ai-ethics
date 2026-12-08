@@ -561,16 +561,62 @@ async def advance_timeline(token: str):
 
 @app.get("/team/{team}")
 async def team_redirect(team: str):
+    team = team.lower()
     if team not in TEAM_ENDPOINTS:
         return HTMLResponse("Invalid team", status_code=404)
 
+    url = TEAM_ENDPOINTS.get(team)
+    if not url:
+        models = {
+            "usa": ("🇺🇸 Team USA", "Llama 2 70B (Democratic Oversight)"),
+            "china": ("🇨🇳 Team China", "DeepSeek 67B / Qwen (State-Guided)"),
+            "neutral": ("🌐 Team Neutral", "Yi 34B (Open Community Model)"),
+        }
+        label, model_desc = models[team]
+        return HTMLResponse(f"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>{label} AI — Standby</title>
+            <style>
+                body {{ font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; }}
+                .card {{ max-width: 560px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }}
+                h1 {{ margin: 0 0 8px; font-size: 1.5rem; }}
+                .sub {{ color: #94a3b8; margin-bottom: 20px; }}
+                p {{ line-height: 1.6; color: #cbd5e1; }}
+                .actions {{ display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }}
+                a {{ display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; }}
+                .primary {{ background: #3b82f6; color: #fff; }}
+                .secondary {{ background: #334155; color: #e2e8f0; }}
+            </style>
+        </head>
+        <body>
+            <div class="card">
+                <h1>{label} — AI Model Standby</h1>
+                <div class="sub">{model_desc}</div>
+                <p>Live GPU inference instances are provisioned on Vast.ai on demand during classroom sessions and powered down between runs to avoid idle GPU charges.</p>
+                <p>You can still explore the full real-time crisis dashboard, countdown timer, and 12-month AI progress ticker in demo mode.</p>
+                <div class="actions">
+                    <a class="primary" href="/dashboard/{team}">Open {label} Crisis Dashboard</a>
+                    <a class="secondary" href="/">Back to Team Select</a>
+                </div>
+            </div>
+        </body>
+        </html>
+        """)
+
     # Redirect to the team's Open WebUI instance
-    return RedirectResponse(url=TEAM_ENDPOINTS[team])
+    return RedirectResponse(url=url)
 
 @app.get("/team/{team}/embed")
 async def team_embed(team: str):
+    team = team.lower()
     if team not in TEAM_ENDPOINTS:
         return HTMLResponse("Invalid team", status_code=404)
+    if not TEAM_ENDPOINTS.get(team):
+        return await team_redirect(team)
 
     # Embed Open WebUI in iframe for Canvas
     return HTMLResponse(f"""
@@ -1038,18 +1084,23 @@ async def update_timer(duration: int, token: str = None):
 # Health check for each endpoint
 @app.get("/health/{team}")
 async def check_health(team: str):
+    team = team.lower()
     if team not in TEAM_ENDPOINTS:
         return {"error": "Invalid team"}
+    url = TEAM_ENDPOINTS.get(team)
+    if not url:
+        return {"team": team, "status": "standby"}
 
     async with httpx.AsyncClient(timeout=5.0) as client:
         try:
-            response = await client.get(TEAM_ENDPOINTS[team])
+            response = await client.get(url)
             return {"team": team, "status": "online", "code": response.status_code}
         except:
             return {"team": team, "status": "offline"}
 
 @app.get("/dashboard/{team}")
 async def team_dashboard(team: str):
+    team = team.lower()
     if team not in ["usa", "china", "neutral"]:
         return HTMLResponse("Invalid team", status_code=404)
 
