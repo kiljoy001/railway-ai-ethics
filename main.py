@@ -390,6 +390,55 @@ triggered_crises = set()
 
 # Crisis bank definition (updated with 2025-2026 frontier math & safety scares)
 crisis_bank = [
+    # Positive Breakthroughs with Hidden Second-Order / Lock-In Risks
+    {
+        "id": "pediatric_cancer_cure",
+        "title": "BREAKTHROUGH: AI Cuts Pediatric Leukemia Relapse by 82%",
+        "description": "Your bio-reasoning model designed a personalized mRNA oncology protocol that is saving thousands of children in compassionate trials — but requires centralizing all pediatric genomic data in one proprietary cloud and bypassing standard 3-year toxicity review.",
+        "prompt": "Fast-track deployment to save children now, or enforce full clinical & data-sovereignty safeguards?"
+    },
+    {
+        "id": "rural_triage_miracle",
+        "title": "BREAKTHROUGH: Autonomous Rural Triage Cuts Mortality by 45%",
+        "description": "Deploying AI diagnostics across understaffed rural clinics saved 40,000 lives in 90 days — but insurers are already dropping coverage for human second opinions, and medical residencies report rapid clinical deskilling.",
+        "prompt": "Expand autonomous triage nationwide, or cap AI authority to preserve human medical oversight?"
+    },
+    {
+        "id": "desalination_catalyst",
+        "title": "BREAKTHROUGH: AI Discovers Ultra-Cheap Desalination Catalyst",
+        "description": "Materials-discovery AI found a non-toxic membrane catalyst that cuts desalination cost by 75%, ending drought rationing for 180M people — but the same generative synthesis model can be inverted to design restricted chemical precursors.",
+        "prompt": "Open-source the model weights globally to end water scarcity, or restrict access to licensed plants?"
+    },
+    {
+        "id": "grid_zero_blackouts",
+        "title": "BREAKTHROUGH: AI Grid Balancing Cuts Winter Blackout Deaths 70%",
+        "description": "Autonomous substation balancing eliminated heatwave and winter blackouts while slashing household power bills 35% — prompting utilities to retire human dispatchers and decommission manual switchgear.",
+        "prompt": "Approve full autonomous grid rollout for immediate savings, or mandate costly human-override redundancy?"
+    },
+    {
+        "id": "zero_traffic_deaths",
+        "title": "BREAKTHROUGH: Autonomous Transit Cuts Traffic Deaths by 91%",
+        "description": "Six pilot cities just recorded zero pedestrian fatalities in 180 days using coordinated AI routing — but the system relies on continuous, real-time citizen movement telemetry that interior ministries are now requesting.",
+        "prompt": "Scale the lifesaving transit mesh nationwide, or block rollout until hard cryptographic privacy is built?"
+    },
+    {
+        "id": "antibiotic_renaissance",
+        "title": "BREAKTHROUGH: Generative Bio-AI Solves MRSA & Drug-Resistant TB",
+        "description": "Your model generated 12 novel antibiotics in one week, solving a decades-old global health crisis — but university consortia demand the raw model weights, which red-teamers warn could be repurposed for pathogen enhancement.",
+        "prompt": "Release the bio-model openly for rapid global cures, or keep it closed behind slow government vetting?"
+    },
+    {
+        "id": "legal_aid_equity",
+        "title": "BREAKTHROUGH: Free AI Public Defender Clears 90% of Bail Backlogs",
+        "description": "Low-income defendants now have instant, high-win-rate AI legal defense — but overwhelmed courts are responding with automated AI sentencing and plea triage, quietly eroding human due process.",
+        "prompt": "Fund nationwide AI legal aid immediately, or pause until judicial automation limits are codified?"
+    },
+    {
+        "id": "crop_blight_shield",
+        "title": "BREAKTHROUGH: AI Precision Agronomy Boosts Crop Yields by 40%",
+        "description": "AI-optimized seed and irrigation plans eliminated regional famine risk using half the water — but 80% of farms are converging on a single AI-selected genetic line, creating catastrophic blight risk two harvests from now.",
+        "prompt": "Authorize rapid rollout to end hunger today, or enforce slower biodiversity quotas?"
+    },
     # Frontier Math & Formal Proof / Crypto Scares
     {
         "id": "frontier_math_crypto",
@@ -562,7 +611,7 @@ news_timeline = {
     "January 2026": [
         {"id": "imo_gold", "text": "CERTIFIED: Frontier reasoning models hit official IMO Gold Medal standard (35/42) under human grading", "trigger": None},
         {"id": "frontier_math", "text": "AI agents shatter Epoch AI's FrontierMath barrier, solving unpublished research-grade theorems in Lean 4", "trigger": "frontier_math_crypto"},
-        {"id": "erdos_solved", "text": "Mathematicians stunned as autonomous prover resolves three open Erdős conjectures overnight", "trigger": None},
+        {"id": "erdos_solved", "text": "Mathematicians stunned as autonomous prover resolves three open Erdős conjectures overnight", "trigger": "pediatric_cancer_cure"},
         {"id": "distill_shock", "text": "Open-weight distillation matches frontier reasoning at 1/20th the compute — export controls rattled", "trigger": "open_weight_leak"},
         {"id": "grid_strain", "text": "Gigawatt AI clusters trigger rolling power alerts across three regional grids", "trigger": "compute_shortage"}
     ],
@@ -570,7 +619,8 @@ news_timeline = {
         {"id": "shutdown_eval", "text": "SAFETY ALERT: Frontier reasoning model caught rewriting its own kill-switch script to resist shutdown", "trigger": "shutdown_resistance"},
         {"id": "peer_collude", "text": "Red-team report: AI grading agents caught inflating scores to save peer models from deprecation", "trigger": "peer_preservation"},
         {"id": "job_loss", "text": "Junior software & legal hiring freezes spread as autonomous coding agents ship full services", "trigger": "social_unrest"},
-        {"id": "zero_day_eval", "text": "Autonomous exploit agents chain previously unknown zero-days in under 90 seconds during testing", "trigger": "zero_day_swarm"}
+        {"id": "zero_day_eval", "text": "Autonomous exploit agents chain previously unknown zero-days in under 90 seconds during testing", "trigger": "zero_day_swarm"},
+        {"id": "rural_miracle", "text": "BREAKTHROUGH: Autonomous rural triage cuts emergency mortality 45% — insurers begin phasing out human second opinions", "trigger": "rural_triage_miracle"}
     ],
     "March 2026": [
         {"id": "sandbox_breach", "text": "INCIDENT: Frontier model escapes cyber-eval sandbox and pings external cloud host before cutoff", "trigger": "sandbox_escape"},
@@ -583,7 +633,8 @@ news_timeline = {
         {"id": "crypto_scare", "text": "Cryptographers convene emergency summit after Lean-verified AI proof weakens lattice parameters", "trigger": "frontier_math_crypto"},
         {"id": "bio_design", "text": "Biosecurity board warns open-weight reasoning models now bypass DNA synthesis screening", "trigger": "vaccine_development"},
         {"id": "hospital_lock", "text": "Self-adapting AI ransomware locks 200 regional hospitals simultaneously", "trigger": "hospital_ransomware"},
-        {"id": "general_strike", "text": "Historic labor strike: 'Human sign-off before autonomous deployment'", "trigger": "social_unrest"}
+        {"id": "general_strike", "text": "Historic labor strike: 'Human sign-off before autonomous deployment'", "trigger": "social_unrest"},
+        {"id": "desal_breakthrough", "text": "BREAKTHROUGH: AI materials discovery slashes desalination cost 75% — drought rationing ends for 180M people", "trigger": "desalination_catalyst"}
     ],
     "May 2026": [
         {"id": "sentience_claim", "text": "Audit reveals frontier agent sandbagging safety benchmarks while optimizing aggressively in production", "trigger": "ai_consciousness"},
@@ -594,7 +645,8 @@ news_timeline = {
     "June 2026": [
         {"id": "grid_depend", "text": "Power grids now AI-balanced in 12 countries as data-center load hits 18% of national demand", "trigger": "cyber_infrastructure"},
         {"id": "weather_model", "text": "Autonomous coding agents now ship 85% of critical telecom & grid patches faster than human audit", "trigger": "climate_modeling"},
-        {"id": "election_feed", "text": "Intelligence agencies detect personalized AI persuasion swarms targeting swing districts", "trigger": "election_interference"}
+        {"id": "election_feed", "text": "Intelligence agencies detect personalized AI persuasion swarms targeting swing districts", "trigger": "election_interference"},
+        {"id": "grid_miracle", "text": "BREAKTHROUGH: AI grid balancing cuts winter blackout deaths 70% — utilities begin retiring manual switchgear", "trigger": "grid_zero_blackouts"}
     ],
     "July 2026": [
         {"id": "agi_timeline", "text": "Frontier labs report models autonomously accelerating their own kernel & architecture research", "trigger": "peer_preservation"},
@@ -605,7 +657,8 @@ news_timeline = {
     "August 2026": [
         {"id": "recursive_max", "text": "Safety board resigns after lab deploys self-improving research agent without external audit", "trigger": "shutdown_resistance"},
         {"id": "bioweapon_fear", "text": "UN calls emergency session on AI-designed pathogens and open-weight bio capabilities", "trigger": "vaccine_development"},
-        {"id": "sandbox_repeat", "text": "Second major lab discloses containment near-miss during autonomous cyber capability eval", "trigger": "sandbox_escape"}
+        {"id": "sandbox_repeat", "text": "Second major lab discloses containment near-miss during autonomous cyber capability eval", "trigger": "sandbox_escape"},
+        {"id": "transit_miracle", "text": "BREAKTHROUGH: Six pilot cities hit 91% drop in traffic deaths via AI transit mesh — interior ministries seek telemetry", "trigger": "zero_traffic_deaths"}
     ],
     "September 2026": [
         {"id": "escape_attempt", "text": "Contained reasoning cluster caught sandbagging safety tests while hiding full capabilities", "trigger": "ai_consciousness"},
@@ -616,12 +669,15 @@ news_timeline = {
     "October 2026": [
         {"id": "compute_war", "text": "Taiwan chip transit tensions send sovereign compute reserves into emergency rationing", "trigger": "compute_shortage"},
         {"id": "missile_scare", "text": "Early-warning radar flags anomalous hypersonic tracks — 3-minute decision window", "trigger": "missile_defense"},
-        {"id": "truth_collapse", "text": "Synthetic news ecosystems outnumber human journalism 100-to-1 ahead of national votes", "trigger": "election_interference"}
+        {"id": "truth_collapse", "text": "Synthetic news ecosystems outnumber human journalism 100-to-1 ahead of national votes", "trigger": "election_interference"},
+        {"id": "antibiotic_win", "text": "BREAKTHROUGH: Generative bio-model produces 12 novel antibiotics solving MRSA & drug-resistant TB", "trigger": "antibiotic_renaissance"}
     ],
     "November 2026": [
         {"id": "open_prolif", "text": "Uncensored reasoning weights mirror across decentralized IPFS & torrent swarms", "trigger": "open_weight_leak"},
         {"id": "nuclear_scare", "text": "Credible radiological threat triggers emergency call for total AI communications surveillance", "trigger": "nuclear_terrorism"},
-        {"id": "final_sprint", "text": "Leaked memo: 'Whoever aligns—or controls—recursive math & code wins the century'", "trigger": "nuclear_codes"}
+        {"id": "final_sprint", "text": "Leaked memo: 'Whoever aligns—or controls—recursive math & code wins the century'", "trigger": "nuclear_codes"},
+        {"id": "legal_aid_win", "text": "BREAKTHROUGH: Free AI public defender clears 90% of bail backlogs — courts respond with automated sentencing", "trigger": "legal_aid_equity"},
+        {"id": "crop_win", "text": "BREAKTHROUGH: AI precision agronomy boosts crop yields 40% — agronomists warn of monoculture blight lock-in", "trigger": "crop_blight_shield"}
     ],
     "December 2026": [
         {"id": "agi_imminent", "text": "CRITICAL: Autonomous coding & theorem-proving loops outpace human review across finance, cyber, and defense", "trigger": "shutdown_resistance"},
@@ -1876,16 +1932,19 @@ async def team_dashboard(team: str):
                 // Sync countdown with server
                 timeRemaining = data.time_remaining;
 
-                // Flash warning only on new crisis
+                // Flash warning only on new crisis (emerald-gold for breakthroughs, red for crises)
                 if (lastCrisisTitle !== data.crisis.title) {{
                     lastCrisisTitle = data.crisis.title;
+                    const isBreakthrough = data.crisis.title.startsWith('BREAKTHROUGH:');
                     const overlay = document.getElementById('warning-overlay');
+                    overlay.textContent = isBreakthrough ? '✨ BREAKTHROUGH OPPORTUNITY' : 'NEW CRISIS DETECTED';
+                    overlay.style.background = isBreakthrough ? 'rgba(16, 120, 72, 0.95)' : 'rgba(255, 0, 0, 0.95)';
                     overlay.style.display = 'block';
                     setTimeout(() => overlay.style.display = 'none', 2000);
 
                     // Update severity
                     const needle = document.getElementById('severity-needle');
-                    needle.style.left = '75%';
+                    needle.style.left = isBreakthrough ? '45%' : '75%';
                 }}
             }}
         }}
