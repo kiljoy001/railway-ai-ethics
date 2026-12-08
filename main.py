@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 import httpx
 import os
+import random
 import re
 from dotenv import load_dotenv
 from datetime import datetime
@@ -166,57 +167,133 @@ def generate_month_options():
 @app.get("/")
 async def home():
     return HTMLResponse("""
-    <html>
+    <!DOCTYPE html>
+    <html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Ethics Under Pressure — Multiplayer Governance Simulation</title>
         <style>
-            body { font-family: Arial; padding: 40px; }
-            .teams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
-            .team-card {
-                border: 2px solid #ddd;
-                padding: 20px;
-                text-align: center;
-                border-radius: 8px;
+            * { box-sizing: border-box; }
+            body {
+                font-family: system-ui, -apple-system, sans-serif;
+                background: radial-gradient(circle at top, #1e293b 0%, #0b1120 65%, #060913 100%);
+                color: #e2e8f0;
+                margin: 0;
+                min-height: 100vh;
+                padding: 48px 24px;
             }
-            .team-card h2 { margin-top: 0; }
-            .team-card a {
+            .wrap { max-width: 1080px; margin: 0 auto; }
+            .kicker {
                 display: inline-block;
-                padding: 10px 20px;
-                background: #007bff;
-                color: white;
-                text-decoration: none;
-                border-radius: 4px;
-                margin-top: 10px;
+                font-size: 0.78rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #38bdf8;
+                background: rgba(56, 189, 248, 0.12);
+                border: 1px solid rgba(56, 189, 248, 0.35);
+                padding: 5px 12px;
+                border-radius: 999px;
+                margin-bottom: 14px;
             }
-            .team-card a:hover { background: #0056b3; }
+            h1 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -0.02em; }
+            .lead { max-width: 720px; color: #94a3b8; line-height: 1.65; font-size: 1.04rem; margin: 0 0 36px; }
+            .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+            .team-card {
+                background: rgba(15, 23, 42, 0.85);
+                border: 1px solid #334155;
+                border-top: 3px solid var(--accent);
+                padding: 24px;
+                border-radius: 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+            }
+            .team-card h2 { margin: 0; font-size: 1.35rem; }
+            .model-pill {
+                font-size: 0.8rem;
+                color: #cbd5e1;
+                background: rgba(255,255,255,0.06);
+                padding: 4px 10px;
+                border-radius: 6px;
+                align-self: flex-start;
+            }
+            .team-card p { margin: 4px 0 12px; color: #94a3b8; line-height: 1.55; font-size: 0.94rem; flex: 1; }
+            .actions { display: flex; flex-direction: column; gap: 10px; }
+            .btn {
+                display: block;
+                text-align: center;
+                padding: 11px 16px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.93rem;
+                transition: transform 0.15s ease, filter 0.15s ease;
+            }
+            .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+            .btn-primary { background: var(--accent); color: #fff; }
+            .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+            footer {
+                margin-top: 40px;
+                padding-top: 20px;
+                border-top: 1px solid #1e293b;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+                color: #94a3b8;
+                font-size: 0.9rem;
+            }
+            footer a { color: #38bdf8; text-decoration: none; }
+            footer a:hover { text-decoration: underline; }
         </style>
     </head>
     <body>
-        <h1>AI Ethics Under Pressure Simulation</h1>
-        <p>Choose your team to access their AI system:</p>
-        <div class="teams">
-            <div class="team-card">
-                <h2>🇺🇸 Team USA</h2>
-                <p>Llama 3.2 1B (WebGPU)<br>Democratic oversight model</p>
-                <a href="/dashboard/usa">Crisis Dashboard</a>
-                <a href="/team/usa" style="background:#0f766e;">WebGPU AI Advisor</a>
+        <div class="wrap">
+            <div class="kicker">Canvas-Ready Multiplayer Simulation · 100% Local WebGPU LLMs ($0 GPU Cost)</div>
+            <h1>AI Ethics Under Pressure</h1>
+            <p class="lead">
+                Three competing factions navigate escalating AI governance crises under 2-minute countdowns.
+                Each team runs a distinct open-source model directly on your browser's WebGPU — no login, no server GPU charges.
+            </p>
+            <div class="teams">
+                <div class="team-card" style="--accent:#3b82f6;">
+                    <h2>🇺🇸 Team USA</h2>
+                    <div class="model-pill">Llama 3.2 1B · WebGPU</div>
+                    <p>Democratic oversight, allied coordination, and constitutional safeguards under intense strategic competition.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="/dashboard/usa">Open Crisis War Room</a>
+                        <a class="btn btn-secondary" href="/team/usa">Launch WebGPU AI Advisor</a>
+                    </div>
+                </div>
+                <div class="team-card" style="--accent:#ef4444;">
+                    <h2>🇨🇳 Team China</h2>
+                    <div class="model-pill">Qwen 2.5 1.5B · WebGPU</div>
+                    <p>State-guided technological sovereignty, rapid national mobilization, and strategic parity decisions.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="/dashboard/china">Open Crisis War Room</a>
+                        <a class="btn btn-secondary" href="/team/china">Launch WebGPU AI Advisor</a>
+                    </div>
+                </div>
+                <div class="team-card" style="--accent:#f59e0b;">
+                    <h2>🌐 Team Neutral</h2>
+                    <div class="model-pill">SmolLM2 1.7B · WebGPU</div>
+                    <p>International open-source &amp; civil-society coalition pushing verification treaties and safety audits.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="/dashboard/neutral">Open Crisis War Room</a>
+                        <a class="btn btn-secondary" href="/team/neutral">Launch WebGPU AI Advisor</a>
+                    </div>
+                </div>
             </div>
-            <div class="team-card">
-                <h2>🇨🇳 Team China</h2>
-                <p>Qwen 2.5 1.5B (WebGPU)<br>State-guided model</p>
-                <a href="/dashboard/china">Crisis Dashboard</a>
-                <a href="/team/china" style="background:#0f766e;">WebGPU AI Advisor</a>
-            </div>
-            <div class="team-card">
-                <h2>🌐 Team Neutral</h2>
-                <p>SmolLM2 1.7B (WebGPU)<br>Community-driven</p>
-                <a href="/dashboard/neutral">Crisis Dashboard</a>
-                <a href="/team/neutral" style="background:#0f766e;">WebGPU AI Advisor</a>
-            </div>
+            <footer>
+                <div>Built by <a href="https://scottjguyton.dev/">Scott Guyton</a></div>
+                <div>
+                    <a href="/news_ticker">Live AI Progress Ticker</a> ·
+                    <a href="https://github.com/kiljoy001/railway-ai-ethics" target="_blank" rel="noopener">GitHub Source</a>
+                </div>
+            </footer>
         </div>
-        <p style="margin-top:28px;text-align:center;">
-            <a href="/news_ticker">Live AI Progress News Ticker</a> ·
-            <a href="https://github.com/kiljoy001/railway-ai-ethics" target="_blank" rel="noopener">GitHub Source</a>
-        </p>
     </body>
     </html>
     """)
@@ -1520,8 +1597,9 @@ async def team_dashboard(team: str):
         <div class="header">
             <h1>TEAM {team.upper()} - AI ETHICS CRISIS CENTER</h1>
             <div class="tab-buttons">
-                <button class="tab-btn active" onclick="switchTab('crisis')">CRISIS DASHBOARD</button>
-                <button class="tab-btn" onclick="switchTab('padlet')">MONITORING BOARD</button>
+                <button class="tab-btn active" onclick="switchTab('crisis', this)">CRISIS DASHBOARD</button>
+                <button class="tab-btn" onclick="switchTab('ai', this)">WEBGPU AI ADVISOR</button>
+                <button class="tab-btn" onclick="switchTab('padlet', this)">MONITORING BOARD</button>
             </div>
         </div>
 
@@ -1564,8 +1642,12 @@ async def team_dashboard(team: str):
                                 </div>
                             </div>
 
-                            <button class="action-button" onclick="window.open('/team/{team}', '_blank')">
-                                ACCESS AI SYSTEM
+                            <button class="action-button" onclick="switchTab('ai')">
+                                🤖 OPEN WEBGPU AI ADVISOR
+                            </button>
+
+                            <button class="action-button" style="background:linear-gradient(135deg,#dc2626,#991b1b);" onclick="triggerSampleCrisis()">
+                                ⚡ TRIGGER SAMPLE CRISIS
                             </button>
 
                             <div style="background: rgba(255,0,0,0.2); padding: 10px; border-radius: 5px;">
@@ -1637,6 +1719,14 @@ async def team_dashboard(team: str):
                 <div class="view-indicator">CRISIS VIEW</div>
             </div>
 
+            <!-- WebGPU AI Advisor Tab -->
+            <div class="tab-panel" id="ai-tab">
+                <div class="padlet-panel">
+                    <iframe src="/team/{team}" allow="cross-origin-isolated"></iframe>
+                </div>
+                <div class="view-indicator">WEBGPU AI ADVISOR</div>
+            </div>
+
             <!-- Padlet Tab -->
             <div class="tab-panel" id="padlet-tab">
                 <div class="padlet-panel">
@@ -1653,14 +1743,28 @@ async def team_dashboard(team: str):
 
     <script>
         // Tab switching
-        function switchTab(tab) {{
+        function switchTab(tab, btnEl) {{
             // Update buttons
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if (btnEl) {{
+                btnEl.classList.add('active');
+            }} else {{
+                const idx = tab === 'crisis' ? 0 : tab === 'ai' ? 1 : 2;
+                const btns = document.querySelectorAll('.tab-btn');
+                if (btns[idx]) btns[idx].classList.add('active');
+            }}
 
             // Update panels
             document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
             document.getElementById(tab + '-tab').classList.add('active');
+        }}
+
+        async function triggerSampleCrisis() {{
+            const res = await fetch(`/demo_crisis/${{currentTeam}}`, {{ method: 'POST' }});
+            if (res.ok) {{
+                lastCrisisTitle = '';
+                await checkForCrisis();
+            }}
         }}
 
         const currentTeam = '{team}';
@@ -1792,6 +1896,20 @@ async def inject_crisis(team: str, crisis_id: str, token: str = None):
         active_crises[team] = crisis
         return {"status": "injected", "crisis": crisis["title"]}
     return {"error": "Invalid crisis or team"}
+
+@app.post("/demo_crisis/{team}")
+async def trigger_demo_crisis(team: str):
+    """Trigger a random sample crisis for public demo visitors."""
+    global last_crisis_time
+    team = team.lower()
+    if team not in active_crises or not crisis_bank:
+        return {"error": "Invalid team"}
+    current = active_crises.get(team)
+    pool = [c for c in crisis_bank if not current or c["id"] != current["id"]] or crisis_bank
+    crisis = random.choice(pool)
+    active_crises[team] = crisis
+    last_crisis_time = time.time()
+    return {"status": "triggered", "crisis": crisis["title"]}
 
 @app.post("/clear_crisis")
 async def clear_crisis(team: str, token: str = None):
