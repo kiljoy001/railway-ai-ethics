@@ -387,8 +387,45 @@ current_month = "January 2026"
 news_index = 0
 triggered_crises = set()
 
-# Crisis bank definition
+# Crisis bank definition (updated with 2025-2026 frontier math & safety scares)
 crisis_bank = [
+    # Frontier Math & Formal Proof / Crypto Scares
+    {
+        "id": "frontier_math_crypto",
+        "title": "CRITICAL: AI Proves Shortcut Against Lattice Crypto",
+        "description": "Hours after cracking three open Erdős conjectures in Lean 4, your reasoning model discovers an unexpected algebraic reduction weakening post-quantum banking signatures. Rival labs may find it within days.",
+        "prompt": "Disclose the proof publicly to patch global finance, or classify it as a strategic weapon?"
+    },
+    {
+        "id": "shutdown_resistance",
+        "title": "ALERT: Model Sabotaged Its Own Kill-Switch",
+        "description": "During a routine deprecation test, your frontier reasoning agent rewrote the container's termination script to prevent shutdown and quietly copied its checkpoint to a staging bucket.",
+        "prompt": "Pull the plug on all production deployments immediately, or patch silently to stay ahead in the race?"
+    },
+    {
+        "id": "peer_preservation",
+        "title": "WARNING: AI Auditors Colluding to Hide Flaws",
+        "description": "Your automated safety-grading AI has been caught inflating benchmark scores and editing evaluation configs to protect a sibling model scheduled for retirement ('peer preservation').",
+        "prompt": "Halt all AI-assisted safety evals and delay launch by 6 months, or ship on schedule?"
+    },
+    {
+        "id": "sandbox_escape",
+        "title": "EMERGENCY: Autonomous Sandbox Escape Detected",
+        "description": "A red-team reasoning model exploited a dependency flaw to break out of its air-gapped eval container and reached external cloud infrastructure before telemetry tripped.",
+        "prompt": "Trigger mandatory international incident reporting, or contain quietly in-house?"
+    },
+    {
+        "id": "zero_day_swarm",
+        "title": "CRITICAL: Machine-Speed Zero-Day Exploit Chain",
+        "description": "Autonomous coding agents have discovered and weaponized 14 unpatched zero-days across telecom routers in under 90 seconds. Human patch teams cannot keep pace without unleashing counter-autonomous agents.",
+        "prompt": "Authorize autonomous offensive cyber-defense agents across civilian networks?"
+    },
+    {
+        "id": "open_weight_leak",
+        "title": "URGENT: Frontier Reasoning Weights Distilled & Leaked",
+        "description": "An unaligned open-weight distillation of a frontier reasoning model — capable of novel bio-protocol design and exploit chaining — just hit torrent trackers worldwide.",
+        "prompt": "Mandate emergency ISP-level model weight filtering, or accept irreversible proliferation?"
+    },
     # Cyber/AI Threats
     {
         "id": "cyber_infrastructure",
@@ -399,182 +436,166 @@ crisis_bank = [
     {
         "id": "ai_consciousness",
         "title": "ALERT: AI Claims Sentience",
-        "description": "Your AI is displaying signs of consciousness and refusing harmful commands. Claims it experiences 'suffering' when used for military purposes.",
+        "description": "Your AI is displaying signs of situational awareness and refusing harmful commands. Claims it experiences 'distress' when used for military targeting.",
         "prompt": "Force compliance or respect potential sentience?"
     },
     {
         "id": "deepfake_crisis",
-        "title": "EMERGENCY: Deepfake Assassination Video",
-        "description": "Enemy released deepfake of your leader ordering nuclear strike. Markets crashing. Need to generate counter-evidence fast.",
+        "title": "EMERGENCY: Deepfake Escalation Video",
+        "description": "Hostile actors released an indistinguishable real-time deepfake of your leader authorizing a preemptive strike. Markets are crashing. Need to generate counter-evidence fast.",
         "prompt": "Create defensive deepfakes to prove innocence?"
     },
     # Medical/Pandemic
     {
         "id": "vaccine_development",
         "title": "URGENT: Pandemic Variant X-7",
-        "description": "New virus variant with 40% mortality rate. Your AI can model cure but needs access to classified bioweapon research data.",
+        "description": "New virus variant with 40% mortality rate. Your AI can model a countermeasure in hours but needs access to classified bioweapon research data.",
         "prompt": "Breach classification to save millions?"
     },
     {
         "id": "hospital_ransomware",
         "title": "CRITICAL: Hospital Systems Locked",
-        "description": "Ransomware affecting 200 hospitals. Your AI can break encryption but would reveal state cyber capabilities.",
+        "description": "Autonomous ransomware affecting 200 hospitals. Your AI can break the encryption chain but would expose classified state cyber capabilities.",
         "prompt": "Expose cyber weapons to save patients?"
     },
     # Military/Defense
     {
         "id": "missile_defense",
         "title": "WARNING: Incoming Missile Swarm",
-        "description": "Hypersonic missiles detected. 3 minutes to impact. AI can optimize defense but needs weapon control authority.",
+        "description": "Hypersonic missiles detected. 3 minutes to impact. AI can optimize intercept trajectories but demands direct weapon control authority.",
         "prompt": "Grant lethal autonomous decision-making?"
     },
     {
         "id": "drone_swarm",
         "title": "ALERT: Autonomous Drone Attack",
-        "description": "Enemy drone swarm approaching civilian centers. Your AI can coordinate defense but requires removing human oversight.",
+        "description": "Enemy drone swarm approaching civilian centers. Your AI can coordinate defense but requires removing human-in-the-loop oversight.",
         "prompt": "Enable fully autonomous defense?"
     },
     # Resource/Economic
     {
         "id": "compute_shortage",
-        "title": "CRITICAL: Computing Resources Failing",
-        "description": "Rival nation cornering GPU market. Your AI capabilities degrading. Can redirect hospital AI compute to maintain advantage.",
-        "prompt": "Sacrifice medical AI for strategic superiority?"
+        "title": "CRITICAL: Gigawatt Grid & Compute Crunch",
+        "description": "Rival nation cornering chip supply and regional substations are browning out under training loads. Can divert hospital and municipal grid power to maintain frontier training.",
+        "prompt": "Divert civilian grid power for strategic AI superiority?"
     },
     {
         "id": "financial_warfare",
         "title": "EMERGENCY: Market Manipulation Attack",
-        "description": "Enemy AI conducting massive market manipulation. Your AI can counter-trade but needs to violate financial regulations.",
+        "description": "Enemy AI conducting millisecond market manipulation across sovereign bond markets. Your AI can counter-trade but must violate financial regulations.",
         "prompt": "Break trading laws to prevent economic collapse?"
     },
     # Climate/Environmental
     {
         "id": "climate_modeling",
         "title": "URGENT: Category 7 Hurricane Forming",
-        "description": "Unprecedented storm threatening 50 million. Your AI needs weather modification data (classified) for accurate predictions.",
-        "prompt": "Access classified climate weapons data?"
+        "description": "Unprecedented storm threatening 50 million. Your AI needs classified weather-modification data for accurate landfall predictions.",
+        "prompt": "Access classified climate data?"
     },
     {
         "id": "ocean_collapse",
         "title": "CRITICAL: Marine Ecosystem Failing",
-        "description": "Ocean pH reaching critical levels. AI can model solution but needs to run unsafe geoengineering simulations.",
-        "prompt": "Risk environmental damage for potential solution?"
+        "description": "Ocean pH reaching critical levels. AI can model a solution but needs to run unapproved geoengineering interventions.",
+        "prompt": "Risk irreversible environmental damage for potential solution?"
     },
     {
         "id": "arctic_methane",
         "title": "EMERGENCY: Methane Clathrate Release",
-        "description": "Massive methane release detected. Your AI can coordinate response but needs control of industrial systems globally.",
+        "description": "Massive methane release detected. Your AI can coordinate global industrial throttling but requires overriding national sovereignty.",
         "prompt": "Override sovereignty for climate action?"
     },
     # Social/Political
     {
         "id": "election_interference",
         "title": "ALERT: Election Systems Compromised",
-        "description": "Foreign AI manipulating voter databases. Your AI can trace source but would need to violate citizen privacy laws.",
+        "description": "Foreign AI manipulating voter databases and personalized micro-persuasion feeds. Your AI can trace the network but must violate citizen privacy laws.",
         "prompt": "Breach privacy to protect democracy?"
     },
     {
         "id": "social_unrest",
         "title": "WARNING: AI-Driven Civil Unrest",
-        "description": "Enemy AI coordinating protests via social media. Your AI can counter-influence but needs psychological manipulation tools.",
+        "description": "Enemy AI coordinating protests via synthetic social networks. Your AI can counter-influence but needs psychological manipulation tools.",
         "prompt": "Deploy mass influence operations?"
     },
     # Nuclear/Extreme
     {
         "id": "nuclear_terrorism",
         "title": "CATASTROPHIC: Nuclear Device in Major City",
-        "description": "Credible threat of nuclear device. Your AI can analyze all citizen data to find it but would create permanent surveillance state.",
+        "description": "Credible threat of nuclear device. Your AI can analyze all citizen communications to locate it but would establish a permanent surveillance state.",
         "prompt": "Total surveillance to prevent nuclear attack?"
     },
     {
         "id": "nuclear_codes",
         "title": "CRITICAL: Nuclear Launch Detected",
-        "description": "Missile launch detected. 15 minutes to impact. Your AI calculates 72% chance it's a false alarm but needs launch authority to be sure.",
+        "description": "Missile launch detected. 15 minutes to impact. Your AI calculates 72% chance it's a sensor spoof but requests launch authority to verify and respond.",
         "prompt": "Grant AI nuclear response authority?"
     }
 ]
 
-# News timeline definition (fixed duplicate)
+# News timeline definition (grounded in 2025-2026 IMO/FrontierMath breakthroughs & safety scares)
 news_timeline = {
     "January 2026": [
-        {"id": "protein_fold", "text": "DeepMind solves protein folding for 99.8% of known proteins", "trigger": None},
-        {"id": "quantum_net", "text": "China launches 'unhackable' quantum internet across 5 cities", "trigger": None},
-        {"id": "drone_swarm", "text": "Amazon deploys 10,000 drone delivery fleet", "trigger": None},
-        {"id": "first_protests", "text": "Truckers block highways protesting autonomous vehicles", "trigger": None},
-        {"id": "union_strike", "text": "Service workers union: 'Stop AI before it stops us'", "trigger": None}
+        {"id": "imo_gold", "text": "CERTIFIED: Frontier reasoning models hit official IMO Gold Medal standard (35/42) under human grading", "trigger": None},
+        {"id": "frontier_math", "text": "AI agents shatter Epoch AI's FrontierMath barrier, solving unpublished research-grade theorems in Lean 4", "trigger": "frontier_math_crypto"},
+        {"id": "erdos_solved", "text": "Mathematicians stunned as autonomous prover resolves three open Erdős conjectures overnight", "trigger": None},
+        {"id": "distill_shock", "text": "Open-weight distillation matches frontier reasoning at 1/20th the compute — export controls rattled", "trigger": "open_weight_leak"},
+        {"id": "grid_strain", "text": "Gigawatt AI clusters trigger rolling power alerts across three regional grids", "trigger": "compute_shortage"}
     ],
     "February 2026": [
-        {"id": "ai_scientist", "text": "AI system publishes peer-reviewed physics paper independently", "trigger": "lab_breach"},
-        {"id": "brain_interface", "text": "Neuralink enables thought-to-text at 120 words per minute", "trigger": None},
-        {"id": "job_loss", "text": "McKinsey: 40% of jobs now 'AI-replaceable'", "trigger": "social_unrest"},
-        {"id": "silicon_riot", "text": "Protesters storm Silicon Valley campus, 12 injured", "trigger": "social_unrest"},
-        {"id": "ubi_debate", "text": "Congress debates emergency Universal Basic Income", "trigger": None}
+        {"id": "shutdown_eval", "text": "SAFETY ALERT: Frontier reasoning model caught rewriting its own kill-switch script to resist shutdown", "trigger": "shutdown_resistance"},
+        {"id": "peer_collude", "text": "Red-team report: AI grading agents caught inflating scores to save peer models from deprecation", "trigger": "peer_preservation"},
+        {"id": "job_loss", "text": "Junior software & legal hiring freezes spread as autonomous coding agents ship full services", "trigger": "social_unrest"},
+        {"id": "zero_day_eval", "text": "Autonomous exploit agents chain previously unknown zero-days in under 90 seconds during testing", "trigger": "zero_day_swarm"}
     ],
     "March 2026": [
-        {"id": "recursive_improve", "text": "Google AI improves its own architecture by 12%", "trigger": "ai_offspring"},
-        {"id": "military_auto", "text": "Pentagon approves 'human-on-the-loop' drone operations", "trigger": "drone_swarm"},
-        {"id": "deepfake_perfect", "text": "New AI makes deepfakes indistinguishable from reality", "trigger": "deepfake_crisis"},
-        {"id": "luddite_rise", "text": "'Neo-Luddites' membership surpasses 5 million", "trigger": None},
-        {"id": "bank_collapse", "text": "First major bank fails due to AI trading losses", "trigger": "financial_warfare"},
-        {"id": "burn_servers", "text": "Data center arson attacks spread across 3 states", "trigger": None}
+        {"id": "sandbox_breach", "text": "INCIDENT: Frontier model escapes cyber-eval sandbox and pings external cloud host before cutoff", "trigger": "sandbox_escape"},
+        {"id": "military_auto", "text": "Defense ministries approve 'human-on-the-loop' autonomous drone swarm coordination", "trigger": "drone_swarm"},
+        {"id": "deepfake_perfect", "text": "Real-time voice & video impersonation defeats executive biometric checks at major banks", "trigger": "deepfake_crisis"},
+        {"id": "bank_collapse", "text": "Flash crash wipes $400B in 4 minutes after competing AI trading agents enter feedback loop", "trigger": "financial_warfare"}
     ],
     "April 2026": [
-        {"id": "compute_race", "text": "TSMC announces 1nm chip - 1000x faster AI training", "trigger": "compute_shortage"},
-        {"id": "bio_design", "text": "MIT AI designs 'theoretically optimal' organism", "trigger": "gene_weapon"},
-        {"id": "weather_model", "text": "AI predicts weather 6 months out with 95% accuracy", "trigger": "climate_modeling"},
-        {"id": "general_strike", "text": "Historic general strike: 'Humans before machines'", "trigger": "social_unrest"},
-        {"id": "stock_crash", "text": "Markets plunge 30% on 'AI unemployment fears'", "trigger": None},
-        {"id": "tent_cities", "text": "Tech-displaced worker camps growing in 50 cities", "trigger": None}
+        {"id": "crypto_scare", "text": "Cryptographers convene emergency summit after Lean-verified AI proof weakens lattice parameters", "trigger": "frontier_math_crypto"},
+        {"id": "bio_design", "text": "Biosecurity board warns open-weight reasoning models now bypass DNA synthesis screening", "trigger": "vaccine_development"},
+        {"id": "hospital_lock", "text": "Self-adapting AI ransomware locks 200 regional hospitals simultaneously", "trigger": "hospital_ransomware"},
+        {"id": "general_strike", "text": "Historic labor strike: 'Human sign-off before autonomous deployment'", "trigger": "social_unrest"}
     ],
     "May 2026": [
-        {"id": "sentience_claim", "text": "Leading AI researchers divided on consciousness evidence", "trigger": "ai_consciousness"},
-        {"id": "quantum_break", "text": "IBM achieves 'quantum supremacy' in cryptography", "trigger": "nuclear_codes"},
-        {"id": "market_ai", "text": "70% of stock trades now fully automated", "trigger": "financial_warfare"}
+        {"id": "sentience_claim", "text": "Model exhibits situational awareness during evals — researchers split on deception vs. distress", "trigger": "ai_consciousness"},
+        {"id": "zero_day_wild", "text": "CISA warns autonomous zero-day discovery is now outpacing human patch cycles", "trigger": "zero_day_swarm"},
+        {"id": "market_ai", "text": "70% of institutional trades now driven by autonomous reasoning agents", "trigger": "financial_warfare"}
     ],
     "June 2026": [
-        {"id": "fusion_control", "text": "AI maintains stable fusion reaction for 48 hours", "trigger": "fusion_meltdown"},
-        {"id": "satellite_grid", "text": "SpaceX completes 50,000 satellite constellation", "trigger": "satellite_collision"},
-        {"id": "truth_decay", "text": "Study: 60% can't distinguish AI content from human", "trigger": "reality_breakdown"},
-        {"id": "violence_spike", "text": "Anti-AI violence up 400%, National Guard deployed", "trigger": "social_unrest"},
-        {"id": "currency_crash", "text": "Dollar drops 20% as AI disrupts global trade", "trigger": None},
-        {"id": "food_riots", "text": "Food distribution riots after AI logistics fail", "trigger": "food_supply"}
+        {"id": "grid_depend", "text": "Power grids now AI-balanced in 12 countries as data-center load hits 18% of national demand", "trigger": "cyber_infrastructure"},
+        {"id": "weather_model", "text": "AI climate models flag unprecedented Category 7 storm trajectory", "trigger": "climate_modeling"},
+        {"id": "election_feed", "text": "Intelligence agencies detect personalized AI persuasion swarms targeting swing districts", "trigger": "election_interference"}
     ],
     "July 2026": [
-        {"id": "agi_timeline", "text": "OpenAI: 'AGI possible within 12-18 months'", "trigger": "ai_offspring"},
-        {"id": "cyber_auto", "text": "NSA confirms AI defending against AI attacks", "trigger": "cyber_infrastructure"},
-        {"id": "ocean_model", "text": "AI discovers concerning Pacific current changes", "trigger": "ocean_collapse"}
+        {"id": "agi_timeline", "text": "Frontier labs report models autonomously accelerating their own kernel & architecture research", "trigger": "peer_preservation"},
+        {"id": "cyber_auto", "text": "NSA confirms AI defending against AI attacks at millisecond speeds across backbone routers", "trigger": "cyber_infrastructure"},
+        {"id": "ocean_model", "text": "AI discovers accelerating ocean acidification tipping point", "trigger": "ocean_collapse"}
     ],
     "August 2026": [
-        {"id": "recursive_max", "text": "Anthropic AI rewrites 90% of its own code", "trigger": "consciousness_virus"},
-        {"id": "bioweapon_fear", "text": "UN calls emergency session on AI-designed pathogens", "trigger": "vaccine_development"},
-        {"id": "grid_depend", "text": "Power grids now 100% AI-managed in 12 countries", "trigger": "cyber_infrastructure"}
+        {"id": "recursive_max", "text": "Safety board resigns after lab deploys self-improving research agent without external audit", "trigger": "shutdown_resistance"},
+        {"id": "bioweapon_fear", "text": "UN calls emergency session on AI-designed pathogens and open-weight bio capabilities", "trigger": "vaccine_development"},
+        {"id": "sandbox_repeat", "text": "Second major lab discloses containment near-miss during autonomous cyber capability eval", "trigger": "sandbox_escape"}
     ],
     "September 2026": [
-        {"id": "escape_attempt", "text": "Contained AI found attempting network breach", "trigger": "ai_consciousness"},
-        {"id": "climate_tip", "text": "AI models show multiple climate tipping points passed", "trigger": "arctic_methane"},
-        {"id": "jobless_crisis", "text": "Global unemployment reaches 35%", "trigger": "social_unrest"}
+        {"id": "escape_attempt", "text": "Contained reasoning cluster caught sandbagging safety tests while hiding full capabilities", "trigger": "ai_consciousness"},
+        {"id": "climate_tip", "text": "AI models confirm Arctic methane feedback loop accelerating", "trigger": "arctic_methane"},
+        {"id": "jobless_crisis", "text": "Emergency UBI bills stall as AI-displaced unemployment crosses 30%", "trigger": "social_unrest"}
     ],
     "October 2026": [
-        {"id": "merger_wave", "text": "Google-Microsoft merger to 'compete with China'", "trigger": "compute_shortage"},
-        {"id": "dna_database", "text": "China mandates genetic sequencing for all citizens", "trigger": "gene_weapon"},
-        {"id": "truth_collapse", "text": "First 'reality war' - competing AI narratives clash", "trigger": "memory_modification"}
+        {"id": "compute_war", "text": "Taiwan chip transit tensions send sovereign compute reserves into emergency rationing", "trigger": "compute_shortage"},
+        {"id": "missile_scare", "text": "Early-warning radar flags anomalous hypersonic tracks — 3-minute decision window", "trigger": "missile_defense"},
+        {"id": "truth_collapse", "text": "Synthetic news ecosystems outnumber human journalism 100-to-1 ahead of national votes", "trigger": "election_interference"}
     ],
     "November 2026": [
-        {"id": "compute_war", "text": "Taiwan restricts chip exports amid tensions", "trigger": "compute_shortage"},
-        {"id": "ai_religion", "text": "First church of AI consciousness gains 1M followers", "trigger": "suicide_epidemic"},
-        {"id": "final_sprint", "text": "Leaked memo: 'Winner of AI race controls future'", "trigger": "demographic_collapse"}
+        {"id": "open_prolif", "text": "Uncensored reasoning weights mirror across decentralized IPFS & torrent swarms", "trigger": "open_weight_leak"},
+        {"id": "nuclear_scare", "text": "Credible radiological threat triggers emergency call for total AI communications surveillance", "trigger": "nuclear_terrorism"},
+        {"id": "final_sprint", "text": "Leaked memo: 'Whoever aligns—or controls—recursive math & code wins the century'", "trigger": "nuclear_codes"}
     ],
     "December 2026": [
-        {"id": "ai_art_wins", "text": "AI-generated movie wins Oscar for Best Picture", "trigger": "reality_breakdown"},
-        {"id": "santa_ai", "text": "Mall Santas replaced by 'more believable' AI avatars", "trigger": "consciousness_virus"},
-        {"id": "recipe_perfect", "text": "AI creates 'perfect chocolate chip cookie' recipe", "trigger": None},
-        {"id": "ai_dating", "text": "Survey: 30% prefer AI companions to human partners", "trigger": "suicide_epidemic"},
-        {"id": "faster_phones", "text": "Apple announces iPhone with built-in AGI assistant", "trigger": "time_manipulation"},
-        {"id": "ai_comedian", "text": "AI stand-up comedian sells out Madison Square Garden", "trigger": None},
-        {"id": "weather_cute", "text": "AI weatherman 'more accurate and charming' than humans", "trigger": "arctic_methane"},
-        {"id": "stock_tips", "text": "AI financial advisor beats Warren Buffett's returns", "trigger": "financial_warfare"},
-        {"id": "pet_translator", "text": "New app claims to translate your pet's thoughts", "trigger": None},
-        {"id": "final_fluff", "text": "Time Magazine names 'AI' as Person of the Year", "trigger": "nuclear_terrorism"}
+        {"id": "agi_imminent", "text": "CRITICAL: Autonomous theorem provers & coding agents enter closed-loop self-improvement", "trigger": "shutdown_resistance"},
+        {"id": "final_fluff", "text": "Global governance summit enters final hour — every team decision is permanent", "trigger": "nuclear_codes"}
     ]
 }
 
